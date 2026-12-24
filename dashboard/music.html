@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <title>Music · Community Bot</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="stylesheet" href="/music-app.css">
+</head>
+<body>
+  <section id="login" class="login-wrap hidden">
+    <div class="login-card">
+      <div class="mark">◉</div>
+      <h1>Community Bot dashboard</h1>
+      <p>Sign in with an authorized staff account to manage this server.</p>
+      <a class="login-btn" href="/auth/login">Continue with Discord</a>
+    </div>
+  </section>
+  <div id="app" class="layout hidden">
+    <aside id="dashboardSidebar" class="sidebar"></aside>
+    <main id="musicRoot" class="music-root"></main>
+  </div>
+  <script type="module" src="/dashboard-app.js"></script><script src="/branding.js" defer></script>
+</body>
+</html>

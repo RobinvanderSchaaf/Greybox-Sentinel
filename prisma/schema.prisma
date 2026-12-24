@@ -1,0 +1,329 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Warning {
+  id          String   @id @default(cuid())
+  guildId     String
+  userId      String
+  moderatorId String
+  reason      String
+  createdAt   DateTime @default(now())
+
+  @@index([guildId, userId])
+  @@index([guildId, createdAt])
+}
+
+model DashboardAuditLog {
+  id        String   @id @default(cuid())
+  guildId   String
+  actorId   String
+  action    String
+  targetId  String?
+  details   String?
+  createdAt DateTime @default(now())
+
+  @@index([guildId, createdAt])
+  @@index([guildId, actorId, createdAt])
+}
+
+model GuildConfig {
+  id                    String   @id @default(cuid())
+  guildId               String   @unique
+
+  welcomeChannelId      String?
+  modLogChannelId       String?
+  welcomeRoleId         String?
+  unverifiedRoleId      String?
+  announcementsChannelId String?
+  suggestionsChannelId  String?
+  ticketPanelChannelId  String?
+  ticketCategoryId      String?
+  ticketLogChannelId    String?
+  ticketStaffRoleIds    String[] @default([])
+  customBlockedTerms    String[] @default([])
+  voiceCreateChannelId  String?
+  voiceCategoryId        String?
+  selfAssignableRoleIds  String[] @default([])
+
+  ticketsEnabled         Boolean  @default(true)
+  suggestionsEnabled     Boolean  @default(true)
+  musicEnabled           Boolean  @default(true)
+  dynamicVoiceEnabled    Boolean  @default(true)
+  voiceDefaultUserLimit  Int      @default(5)
+  musicMaxTrackDurationSeconds Int @default(300)
+  musicDeleteLinkMessages Boolean @default(true)
+  pokemonScheduleEnabled Boolean @default(false)
+  pokemonChannelId       String?
+  pokemonIntervalMinutes Int     @default(30)
+  ticketDeleteDelaySeconds Int    @default(10)
+  ticketInactivityHours   Int     @default(24)
+
+  dashboardBotName        String  @default("Community Bot")
+  dashboardStaffRoleIds   String[] @default([])
+  dashboardCommunityName  String  @default("Community")
+  dashboardCurrencyName   String  @default("Credits")
+  dashboardTheme          String  @default("neutral")
+  dashboardAccentColor    String
+  dashboardBackgroundColor String
+  dashboardPanelColor     String
+  dashboardTextColor      String
+  dashboardLogoUrl        String?
+  dashboardBackgroundImageUrl String?
+
+  spamProtection        Boolean  @default(true)
+  inviteProtection      Boolean  @default(true)
+  linkProtection        Boolean  @default(false)
+
+  warnTimeoutThreshold  Int      @default(3)
+  warnTimeoutMinutes    Int      @default(10)
+
+  warnLongTimeout       Int      @default(5)
+  warnLongTimeoutMinutes Int     @default(60)
+
+  warnKickThreshold     Int      @default(7)
+  warnBanThreshold      Int      @default(10)
+
+  xpEnabled             Boolean  @default(true)
+  xpCooldownSeconds     Int      @default(60)
+  xpMinReward           Int      @default(10)
+  xpMaxReward           Int      @default(20)
+  xpExcludedChannelIds  String[] @default([])
+  xpMultiplierRoleId    String?
+  xpMultiplierPercent   Int      @default(200)
+  blockedTermAction     String   @default("delete")
+  blockedTermTimeoutMinutes Int @default(10)
+  applicationChannelId  String?
+
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @default(now())
+
+  @@index([guildId])
+}
+
+model UserXP {
+  id        String   @id @default(cuid())
+  guildId   String
+  userId    String
+  xp        Int      @default(0)
+  level     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
+
+  @@unique([guildId, userId])
+  @@index([guildId, xp])
+}
+
+model MusicQueueState {
+  guildId   String   @id
+  tracks    Json
+  updatedAt DateTime @updatedAt
+}
+
+model TriviaScore {
+  id        String   @id @default(cuid())
+  guildId   String
+  userId    String
+  points    Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([guildId, userId])
+  @@index([guildId, points])
+}
+
+model PokemonScore {
+  id             String   @id @default(cuid())
+  guildId        String
+  userId         String
+  correctGuesses Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([guildId, userId])
+  @@index([guildId, correctGuesses])
+}
+
+model Suggestion {
+  id          String   @id @default(cuid())
+  guildId     String
+  authorId    String
+  title       String
+  description String
+  status      String   @default("OPEN")
+  channelId   String?
+  messageId   String?  @unique
+  reviewedBy  String?
+  reviewNote  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now())
+  votes       SuggestionVote[]
+
+  @@index([guildId, status, createdAt])
+  @@index([guildId, authorId])
+}
+
+model SuggestionVote {
+  id           String   @id @default(cuid())
+  guildId      String
+  suggestionId String
+  userId       String
+  value        Int
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @default(now())
+  suggestion   Suggestion @relation(fields: [suggestionId], references: [id], onDelete: Cascade)
+
+  @@unique([suggestionId, userId])
+  @@index([suggestionId, value])
+  @@index([guildId, suggestionId])
+}
+
+model XPLevelReward {
+  id      String @id @default(cuid())
+  guildId String
+  level   Int
+  roleId  String
+
+  @@unique([guildId, level])
+  @@index([guildId, roleId])
+}
+
+model CommunityEvent {
+  id          String   @id @default(cuid())
+  guildId     String
+  channelId   String
+  messageId   String   @unique
+  title       String
+  description String
+  startAt     DateTime
+  createdBy   String
+  status      String   @default("SCHEDULED")
+  createdAt   DateTime @default(now())
+
+  @@index([guildId, startAt])
+}
+
+model EventRSVP {
+  id        String   @id @default(cuid())
+  eventId   String
+  userId    String
+  createdAt DateTime @default(now())
+
+  @@unique([eventId, userId])
+  @@index([eventId])
+}
+
+model Giveaway {
+  id          String   @id @default(cuid())
+  guildId     String
+  channelId   String
+  messageId   String   @unique
+  prize       String
+  winnerCount Int      @default(1)
+  endAt       DateTime
+  createdBy   String
+  status      String   @default("OPEN")
+  createdAt   DateTime @default(now())
+
+  @@index([guildId, status, endAt])
+}
+
+model GiveawayEntry {
+  id         String   @id @default(cuid())
+  giveawayId String
+  userId     String
+  createdAt  DateTime @default(now())
+
+  @@unique([giveawayId, userId])
+  @@index([giveawayId])
+}
+
+model GiveawayWinner {
+  id         String @id @default(cuid())
+  giveawayId String
+  userId     String
+  createdAt  DateTime @default(now())
+
+  @@unique([giveawayId, userId])
+  @@index([giveawayId])
+}
+
+model ScheduledPrompt {
+  id        String   @id @default(cuid())
+  guildId   String
+  channelId String
+  message   String
+  sendAt    DateTime
+  status    String   @default("PENDING")
+  createdBy String
+  createdAt DateTime @default(now())
+
+  @@index([status, sendAt])
+  @@index([guildId, createdAt])
+}
+
+model StaffApplication {
+  id           String   @id @default(cuid())
+  guildId      String
+  applicantId  String
+  channelId    String
+  messageId    String   @unique
+  experience   String
+  motivation   String
+  availability String
+  status       String   @default("PENDING")
+  reviewedBy   String?
+  reviewNote   String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @default(now())
+
+  @@index([guildId, status, createdAt])
+  @@index([guildId, applicantId])
+}
+
+model VoidWallet {
+  id          String   @id @default(cuid())
+  guildId     String
+  userId      String
+  balance     Int      @default(0)
+  lastDailyAt DateTime?
+  lastWorkAt  DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now())
+
+  @@unique([guildId, userId])
+  @@index([guildId, balance])
+}
+
+model ShopItem {
+  id          String   @id @default(cuid())
+  guildId     String
+  name        String
+  description String
+  price       Int
+  roleId      String
+  enabled     Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now())
+
+  @@unique([guildId, name])
+  @@index([guildId, enabled])
+}
+
+model WalletTransaction {
+  id        String   @id @default(cuid())
+  guildId   String
+  userId    String
+  actorId   String?
+  kind      String
+  amount    Int
+  reason    String
+  createdAt DateTime @default(now())
+
+  @@index([guildId, userId, createdAt])
+}

@@ -1,0 +1,49 @@
+{
+  "name": "voidbot",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node --max-http-header-size=32768 --import tsx src/index.ts",
+    "build": "npm run build:dashboard && tsc",
+    "start": "node --max-http-header-size=32768 dist/index.js",
+    "deploy": "tsx src/deploy-commands.ts",
+    "audit": "npm audit --omit=dev",
+    "postinstall": "prisma skills sync || exit 0",
+    "build:dashboard": "esbuild dashboard/dashboard-app.jsx --bundle --minify --format=iife --outfile=dashboard/dashboard-app.js --target=es2020"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@discordjs/voice": "^0.19.2",
+    "@distube/ytdl-core": "^5.2.1",
+    "@js-temporal/polyfill": "^0.5.1",
+    "@prisma/client": "^7.10.0",
+    "@prisma/orm-postgres": "^8.0.0-rc.14",
+    "discord.js": "^14.27.0",
+    "dotenv": "^18.0.5",
+    "ffmpeg-static": "^5.3.0",
+    "play-dl": "^1.9.7",
+    "pngjs": "^7.0.0",
+    "prisma": "^8.0.0-rc.20",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.4",
+    "@types/pngjs": "^6.0.5",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20260901.1": true,
+    "ffmpeg-static": true
+  }
+}
