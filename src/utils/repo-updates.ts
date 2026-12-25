@@ -75,11 +75,7 @@ async function checkRelease(client: Client, guildId: string, kind: "sentinel" | 
   catch (error) { if (!(error instanceof Error && error.message.includes("not found"))) console.warn(`[updates] Could not check ${repository}:`, error); return; }
   const version = tag.name.replace(/^v/i, "");
   const saved = config[versionField];
-  if (saved === null) {
-    await updateGuildConfig(guildId, { [versionField]: version } as never);
-    return;
-  }
-  if (compareTags({ name: version, commit: { sha: "" } }, { name: saved, commit: { sha: "" } }) <= 0) return;
+  if (saved !== null && compareTags({ name: version, commit: { sha: "" } }, { name: saved, commit: { sha: "" } }) <= 0) return;
   if (!channelId) return;
   const guild = client.guilds.cache.get(guildId);
   const channel = guild?.channels.cache.get(channelId);
@@ -91,7 +87,7 @@ async function checkRelease(client: Client, guildId: string, kind: "sentinel" | 
     .setTitle(`${kind === "sentinel" ? "Greybox Sentinel" : "Greybox Studios"} · Update ${tag.name}`)
     .setURL(release?.html_url ?? tagUrl)
     .setDescription(description)
-    .setFooter({ text: `${repository} · ${saved} → ${version}` });
+    .setFooter({ text: saved ? `${repository} · ${saved} → ${version}` : `${repository} · Initial release ${version}` });
   try {
     await (channel as TextChannel).send({ embeds: [embed], allowedMentions: { parse: [] } });
     await updateGuildConfig(guildId, { [versionField]: version } as never);
