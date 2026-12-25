@@ -34,7 +34,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'6497768867778936e3d27b4783dcdf7c40ff71b246d15a5f5ea644a02a18457d'>;
+  StorageHashBase<'807adc8a66f7e881fa511d2b31da633ba61c00f8946797de0e6a3d74c1744f75'>;
 export type ExecutionHash =
   ExecutionHashBase<'9ce272549dd45cf14c99a2d62616cbd3f30e73e70c8023a21b36adf7b21009e7'>;
 export type ProfileHash =
@@ -323,6 +323,8 @@ export type FieldOutputTypes = {
       readonly guildId: CodecTypes['pg/text@1']['output'];
       readonly id: CodecTypes['pg/text@1']['output'];
       readonly inviteProtection: CodecTypes['pg/bool@1']['output'];
+      readonly lastSentinelMajorVersion: CodecTypes['pg/int4@1']['output'] | null;
+      readonly lastStudioMajorVersion: CodecTypes['pg/int4@1']['output'] | null;
       readonly linkProtection: CodecTypes['pg/bool@1']['output'];
       readonly modLogChannelId: CodecTypes['pg/text@1']['output'] | null;
       readonly musicDeleteLinkMessages: CodecTypes['pg/bool@1']['output'];
@@ -332,7 +334,12 @@ export type FieldOutputTypes = {
       readonly pokemonIntervalMinutes: CodecTypes['pg/int4@1']['output'];
       readonly pokemonScheduleEnabled: CodecTypes['pg/bool@1']['output'];
       readonly selfAssignableRoleIds: ReadonlyArray<CodecTypes['pg/text@1']['output']> | null;
+      readonly sentinelRepository: CodecTypes['pg/text@1']['output'];
+      readonly sentinelUpdatesChannelId: CodecTypes['pg/text@1']['output'] | null;
       readonly spamProtection: CodecTypes['pg/bool@1']['output'];
+      readonly studioBranch: CodecTypes['pg/text@1']['output'];
+      readonly studioRepository: CodecTypes['pg/text@1']['output'] | null;
+      readonly studioUpdatesChannelId: CodecTypes['pg/text@1']['output'] | null;
       readonly suggestionsChannelId: CodecTypes['pg/text@1']['output'] | null;
       readonly suggestionsEnabled: CodecTypes['pg/bool@1']['output'];
       readonly ticketCategoryId: CodecTypes['pg/text@1']['output'] | null;
@@ -563,6 +570,8 @@ export type FieldInputTypes = {
       readonly guildId: CodecTypes['pg/text@1']['input'];
       readonly id: CodecTypes['pg/text@1']['input'];
       readonly inviteProtection: CodecTypes['pg/bool@1']['input'];
+      readonly lastSentinelMajorVersion: CodecTypes['pg/int4@1']['input'] | null;
+      readonly lastStudioMajorVersion: CodecTypes['pg/int4@1']['input'] | null;
       readonly linkProtection: CodecTypes['pg/bool@1']['input'];
       readonly modLogChannelId: CodecTypes['pg/text@1']['input'] | null;
       readonly musicDeleteLinkMessages: CodecTypes['pg/bool@1']['input'];
@@ -572,7 +581,12 @@ export type FieldInputTypes = {
       readonly pokemonIntervalMinutes: CodecTypes['pg/int4@1']['input'];
       readonly pokemonScheduleEnabled: CodecTypes['pg/bool@1']['input'];
       readonly selfAssignableRoleIds: ReadonlyArray<CodecTypes['pg/text@1']['input']> | null;
+      readonly sentinelRepository: CodecTypes['pg/text@1']['input'];
+      readonly sentinelUpdatesChannelId: CodecTypes['pg/text@1']['input'] | null;
       readonly spamProtection: CodecTypes['pg/bool@1']['input'];
+      readonly studioBranch: CodecTypes['pg/text@1']['input'];
+      readonly studioRepository: CodecTypes['pg/text@1']['input'] | null;
+      readonly studioUpdatesChannelId: CodecTypes['pg/text@1']['input'] | null;
       readonly suggestionsChannelId: CodecTypes['pg/text@1']['input'] | null;
       readonly suggestionsEnabled: CodecTypes['pg/bool@1']['input'];
       readonly ticketCategoryId: CodecTypes['pg/text@1']['input'] | null;
@@ -803,6 +817,8 @@ export type StorageColumnTypes = {
       readonly guildId: CodecTypes['pg/text@1']['output'];
       readonly id: CodecTypes['pg/text@1']['output'];
       readonly inviteProtection: CodecTypes['pg/bool@1']['output'];
+      readonly lastSentinelMajorVersion: CodecTypes['pg/int4@1']['output'] | null;
+      readonly lastStudioMajorVersion: CodecTypes['pg/int4@1']['output'] | null;
       readonly linkProtection: CodecTypes['pg/bool@1']['output'];
       readonly modLogChannelId: CodecTypes['pg/text@1']['output'] | null;
       readonly musicDeleteLinkMessages: CodecTypes['pg/bool@1']['output'];
@@ -812,7 +828,12 @@ export type StorageColumnTypes = {
       readonly pokemonIntervalMinutes: CodecTypes['pg/int4@1']['output'];
       readonly pokemonScheduleEnabled: CodecTypes['pg/bool@1']['output'];
       readonly selfAssignableRoleIds: ReadonlyArray<CodecTypes['pg/text@1']['output']> | null;
+      readonly sentinelRepository: CodecTypes['pg/text@1']['output'];
+      readonly sentinelUpdatesChannelId: CodecTypes['pg/text@1']['output'] | null;
       readonly spamProtection: CodecTypes['pg/bool@1']['output'];
+      readonly studioBranch: CodecTypes['pg/text@1']['output'];
+      readonly studioRepository: CodecTypes['pg/text@1']['output'] | null;
+      readonly studioUpdatesChannelId: CodecTypes['pg/text@1']['output'] | null;
       readonly suggestionsChannelId: CodecTypes['pg/text@1']['output'] | null;
       readonly suggestionsEnabled: CodecTypes['pg/bool@1']['output'];
       readonly ticketCategoryId: CodecTypes['pg/text@1']['output'] | null;
@@ -1043,6 +1064,8 @@ export type StorageColumnInputTypes = {
       readonly guildId: CodecTypes['pg/text@1']['input'];
       readonly id: CodecTypes['pg/text@1']['input'];
       readonly inviteProtection: CodecTypes['pg/bool@1']['input'];
+      readonly lastSentinelMajorVersion: CodecTypes['pg/int4@1']['input'] | null;
+      readonly lastStudioMajorVersion: CodecTypes['pg/int4@1']['input'] | null;
       readonly linkProtection: CodecTypes['pg/bool@1']['input'];
       readonly modLogChannelId: CodecTypes['pg/text@1']['input'] | null;
       readonly musicDeleteLinkMessages: CodecTypes['pg/bool@1']['input'];
@@ -1052,7 +1075,12 @@ export type StorageColumnInputTypes = {
       readonly pokemonIntervalMinutes: CodecTypes['pg/int4@1']['input'];
       readonly pokemonScheduleEnabled: CodecTypes['pg/bool@1']['input'];
       readonly selfAssignableRoleIds: ReadonlyArray<CodecTypes['pg/text@1']['input']> | null;
+      readonly sentinelRepository: CodecTypes['pg/text@1']['input'];
+      readonly sentinelUpdatesChannelId: CodecTypes['pg/text@1']['input'] | null;
       readonly spamProtection: CodecTypes['pg/bool@1']['input'];
+      readonly studioBranch: CodecTypes['pg/text@1']['input'];
+      readonly studioRepository: CodecTypes['pg/text@1']['input'] | null;
+      readonly studioUpdatesChannelId: CodecTypes['pg/text@1']['input'] | null;
       readonly suggestionsChannelId: CodecTypes['pg/text@1']['input'] | null;
       readonly suggestionsEnabled: CodecTypes['pg/bool@1']['input'];
       readonly ticketCategoryId: CodecTypes['pg/text@1']['input'] | null;
@@ -1289,6 +1317,8 @@ export namespace Models {
     guildId: CodecTypes['pg/text@1']['output'];
     id: CodecTypes['pg/text@1']['output'];
     inviteProtection: CodecTypes['pg/bool@1']['output'];
+    lastSentinelMajorVersion: CodecTypes['pg/int4@1']['output'] | null;
+    lastStudioMajorVersion: CodecTypes['pg/int4@1']['output'] | null;
     linkProtection: CodecTypes['pg/bool@1']['output'];
     modLogChannelId: CodecTypes['pg/text@1']['output'] | null;
     musicDeleteLinkMessages: CodecTypes['pg/bool@1']['output'];
@@ -1298,7 +1328,12 @@ export namespace Models {
     pokemonIntervalMinutes: CodecTypes['pg/int4@1']['output'];
     pokemonScheduleEnabled: CodecTypes['pg/bool@1']['output'];
     selfAssignableRoleIds: ReadonlyArray<CodecTypes['pg/text@1']['output']> | null;
+    sentinelRepository: CodecTypes['pg/text@1']['output'];
+    sentinelUpdatesChannelId: CodecTypes['pg/text@1']['output'] | null;
     spamProtection: CodecTypes['pg/bool@1']['output'];
+    studioBranch: CodecTypes['pg/text@1']['output'];
+    studioRepository: CodecTypes['pg/text@1']['output'] | null;
+    studioUpdatesChannelId: CodecTypes['pg/text@1']['output'] | null;
     suggestionsChannelId: CodecTypes['pg/text@1']['output'] | null;
     suggestionsEnabled: CodecTypes['pg/bool@1']['output'];
     ticketCategoryId: CodecTypes['pg/text@1']['output'] | null;
@@ -1997,6 +2032,16 @@ type ContractBase = Omit<
                     readonly value: DefaultLiteralValue<'pg/bool@1', true>;
                   };
                 };
+                readonly lastSentinelMajorVersion: {
+                  readonly nativeType: 'int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: true;
+                };
+                readonly lastStudioMajorVersion: {
+                  readonly nativeType: 'int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: true;
+                };
                 readonly linkProtection: {
                   readonly nativeType: 'bool';
                   readonly codecId: 'pg/bool@1';
@@ -2070,6 +2115,23 @@ type ContractBase = Omit<
                     readonly value: DefaultLiteralValue<'pg/text@1', readonly []>;
                   };
                 };
+                readonly sentinelRepository: {
+                  readonly nativeType: 'text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<
+                      'pg/text@1',
+                      'RobinvanderSchaaf/Greybox-Sentinel'
+                    >;
+                  };
+                };
+                readonly sentinelUpdatesChannelId: {
+                  readonly nativeType: 'text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                };
                 readonly spamProtection: {
                   readonly nativeType: 'bool';
                   readonly codecId: 'pg/bool@1';
@@ -2078,6 +2140,25 @@ type ContractBase = Omit<
                     readonly kind: 'literal';
                     readonly value: DefaultLiteralValue<'pg/bool@1', true>;
                   };
+                };
+                readonly studioBranch: {
+                  readonly nativeType: 'text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'main'>;
+                  };
+                };
+                readonly studioRepository: {
+                  readonly nativeType: 'text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                };
+                readonly studioUpdatesChannelId: {
+                  readonly nativeType: 'text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
                 };
                 readonly suggestionsChannelId: {
                   readonly nativeType: 'text';
@@ -3601,6 +3682,14 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
               };
+              readonly lastSentinelMajorVersion: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly lastStudioMajorVersion: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
               readonly linkProtection: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
@@ -3638,9 +3727,29 @@ type ContractBase = Omit<
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
                 readonly many: true;
               };
+              readonly sentinelRepository: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly sentinelUpdatesChannelId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly spamProtection: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly studioBranch: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly studioRepository: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly studioUpdatesChannelId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly suggestionsChannelId: {
                 readonly nullable: true;
@@ -3795,6 +3904,8 @@ type ContractBase = Omit<
                 readonly guildId: { readonly column: 'guildId' };
                 readonly id: { readonly column: 'id' };
                 readonly inviteProtection: { readonly column: 'inviteProtection' };
+                readonly lastSentinelMajorVersion: { readonly column: 'lastSentinelMajorVersion' };
+                readonly lastStudioMajorVersion: { readonly column: 'lastStudioMajorVersion' };
                 readonly linkProtection: { readonly column: 'linkProtection' };
                 readonly modLogChannelId: { readonly column: 'modLogChannelId' };
                 readonly musicDeleteLinkMessages: { readonly column: 'musicDeleteLinkMessages' };
@@ -3806,7 +3917,12 @@ type ContractBase = Omit<
                 readonly pokemonIntervalMinutes: { readonly column: 'pokemonIntervalMinutes' };
                 readonly pokemonScheduleEnabled: { readonly column: 'pokemonScheduleEnabled' };
                 readonly selfAssignableRoleIds: { readonly column: 'selfAssignableRoleIds' };
+                readonly sentinelRepository: { readonly column: 'sentinelRepository' };
+                readonly sentinelUpdatesChannelId: { readonly column: 'sentinelUpdatesChannelId' };
                 readonly spamProtection: { readonly column: 'spamProtection' };
+                readonly studioBranch: { readonly column: 'studioBranch' };
+                readonly studioRepository: { readonly column: 'studioRepository' };
+                readonly studioUpdatesChannelId: { readonly column: 'studioUpdatesChannelId' };
                 readonly suggestionsChannelId: { readonly column: 'suggestionsChannelId' };
                 readonly suggestionsEnabled: { readonly column: 'suggestionsEnabled' };
                 readonly ticketCategoryId: { readonly column: 'ticketCategoryId' };

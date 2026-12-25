@@ -44,6 +44,7 @@ import * as announceCommand from "./commands/announce.js";
 import * as syncmembersCommand from "./commands/syncmembers.js";
 
 import { getOrCreateGuildConfig } from "./utils/guild-config.js";
+import { startRepositoryReleaseMonitor } from "./utils/repo-updates.js";
 import { sendModLog } from "./utils/modlog.js";
 import { consumeRateLimit } from "./utils/rate-limit.js";
 import {
@@ -299,6 +300,8 @@ client.once(Events.ClientReady, async (readyClient) => {
   startPokemonScheduler(readyClient);
   startScheduledPromptWorker(readyClient);
   startDashboard(readyClient);
+  const configuredGuildId = process.env.GUILD_ID;
+  if (configuredGuildId) startRepositoryReleaseMonitor(readyClient, configuredGuildId);
 });
 
 client.on(Events.GuildMemberAdd, async (member) => {

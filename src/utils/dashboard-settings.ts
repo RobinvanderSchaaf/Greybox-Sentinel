@@ -8,6 +8,7 @@ import { consumeRateLimit } from "./rate-limit.js";
 import { writeDashboardAudit } from "./dashboard-audit.js";
 import { containsBlockedTerm } from "./content-filter.js";
 import { refreshPokemonSchedule } from "../commands/pokemon.js";
+import { validRepository } from "./repo-updates.js";
 
 type DashboardUser = { id: string; username: string; avatar: string | null; expires: number };
 
@@ -112,6 +113,13 @@ export async function handleSettingsApi(
           welcomeRoleId: config.welcomeRoleId,
           unverifiedRoleId: config.unverifiedRoleId,
         },
+        updates: {
+          sentinelRepository: config.sentinelRepository,
+          sentinelUpdatesChannelId: config.sentinelUpdatesChannelId,
+          studioRepository: config.studioRepository ?? "RobinvanderSchaaf/Prototyping",
+          studioBranch: config.studioBranch,
+          studioUpdatesChannelId: config.studioUpdatesChannelId,
+        },
         channelsConfig: {
           modLogChannelId: config.modLogChannelId,
           announcementsChannelId: config.announcementsChannelId,
@@ -154,6 +162,50 @@ export async function handleSettingsApi(
   try {
     const body = await readBody(request);
     const action = body.action;
+    if (action === "repo-updates") {
+      const sentinelRepository = typeof body.sentinelRepository === "string" ? body.sentinelRepository.trim() : "";
+      const studioRepository = typeof body.studioRepository === "string" ? body.studioRepository.trim() : "";
+      const studioBranch = typeof body.studioBranch === "string" ? body.studioBranch.trim() : "";
+      const sentinelUpdatesChannelId = typeof body.sentinelUpdatesChannelId === "string" && body.sentinelUpdatesChannelId ? body.sentinelUpdatesChannelId : null;
+      const studioUpdatesChannelId = typeof body.studioUpdatesChannelId === "string" && body.studioUpdatesChannelId ? body.studioUpdatesChannelId : null;
+      if ((body.sentinelUpdatesChannelId !== "" && body.sentinelUpdatesChannelId !== undefined && !sentinelUpdatesChannelId)
+        || (body.studioUpdatesChannelId !== "" && body.studioUpdatesChannelId !== undefined && !studioUpdatesChannelId)) {
+        json(response, 400, { error: "Choose a valid text channel for each update feed." }); return true;
+      }
+      if (!validRepository(sentinelRepository) || (studioRepository && !validRepository(studioRepository))) {
+        json(response, 400, { error: "Repositories must use owner/repository format." }); return true;
+      }
+      if (!/^[A-Za-z0-9._/-]{1,100}$/.test(studioBranch) || studioBranch.includes("..") || studioBranch.startsWith("/") || studioBranch.endsWith("/")) {
+        json(response, 400, { error: "Enter a valid branch name." }); return true;
+      }
+      for (const id of [sentinelUpdatesChannelId, studioUpdatesChannelId]) {
+        if (id !== null && (typeof id !== "string" || !validTextChannel(guild, id))) {
+          json(response, 400, { error: "Choose a valid text channel for each update feed." }); return true;
+        }
+      }
+      const botMember = await getBotMember(guild);
+      for (const id of [sentinelUpdatesChannelId, studioUpdatesChannelId]) {
+        if (!id) continue;
+        const channel = guild.channels.cache.get(id);
+        if (!channel?.permissionsFor(botMember)?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.EmbedLinks])) {
+          json(response, 400, { error: "The bot needs View Channel, Send Messages, and Embed Links in both update channels." }); return true;
+        }
+      }
+      const current = await getOrCreateGuildConfig(guildId);
+      const updates = {
+        sentinelRepository,
+        sentinelUpdatesChannelId,
+        studioRepository: studioRepository || null,
+        studioBranch,
+        studioUpdatesChannelId,
+        ...(current.sentinelRepository !== sentinelRepository ? { lastSentinelMajorVersion: null } : {}),
+        ...(current.studioRepository !== (studioRepository || null) ? { lastStudioMajorVersion: null } : {}),
+      };
+      await updateGuildConfig(guildId, updates);
+      await writeDashboardAudit(guildId, user.id, "Repository update settings changed", null, `${sentinelRepository}; ${studioRepository || "Studio repository not configured"}`);
+      json(response, 200, { message: "Repository update settings saved." });
+      return true;
+    }
     if (action === "features") {
       const channelFields = ["modLogChannelId", "announcementsChannelId", "suggestionsChannelId", "ticketPanelChannelId", "ticketLogChannelId"] as const;
       const updates: Record<string, unknown> = {};

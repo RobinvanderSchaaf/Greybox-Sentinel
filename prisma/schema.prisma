@@ -41,6 +41,13 @@ model GuildConfig {
   welcomeRoleId         String?
   unverifiedRoleId      String?
   announcementsChannelId String?
+  sentinelUpdatesChannelId String?
+  studioUpdatesChannelId String?
+  sentinelRepository    String   @default("RobinvanderSchaaf/Greybox-Sentinel")
+  studioRepository      String?
+  studioBranch          String   @default("main")
+  lastSentinelMajorVersion Int?
+  lastStudioMajorVersion Int?
   suggestionsChannelId  String?
   ticketPanelChannelId  String?
   ticketCategoryId      String?

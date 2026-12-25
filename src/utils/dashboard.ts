@@ -13,6 +13,7 @@ import { handleSettingsApi } from "./dashboard-settings.js";
 import { handleCommunityApi } from "./dashboard-community.js";
 import { handleAuditApi, writeDashboardAudit } from "./dashboard-audit.js";
 import { controlMusicSession, getMusicSessionSnapshot } from "./music.js";
+import { getRepoStatus } from "./repo-updates.js";
 
 type DashboardUser = { id: string; username: string; avatar: string | null; expires: number };
 const SESSION_COOKIE = "voidbot_dashboard";
@@ -187,6 +188,13 @@ export function startDashboard(client: Client): void {
         return;
       }
 
+      if (method === "GET" && url.pathname === "/settings-repo.js") {
+        const script = await readFile(resolve(__dirname, "../../dashboard/settings-repo.js"));
+        response.writeHead(200, { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff" });
+        response.end(script);
+        return;
+      }
+
       if (method === "GET" && url.pathname === "/dashboard-app.js") {
         const script = await readFile(resolve(__dirname, "../../dashboard/dashboard-app.js"));
         response.writeHead(200, { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff" });
@@ -221,6 +229,10 @@ export function startDashboard(client: Client): void {
         if (!user) return;
         if (method === "GET" && url.pathname === "/api/me") {
           sendJson(response, 200, { id: user.id, username: user.username, avatar: user.avatar });
+          return;
+        }
+        if (method === "GET" && url.pathname === "/api/repo-status") {
+          sendJson(response, 200, await getRepoStatus(guildId));
           return;
         }
         if (method === "GET" && url.pathname === "/api/music") {

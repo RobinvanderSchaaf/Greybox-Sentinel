@@ -9,6 +9,13 @@ export interface GuildConfigSettings {
     unverifiedRoleId: string | null;
     applicationChannelId: string | null;
     announcementsChannelId: string | null;
+    sentinelUpdatesChannelId: string | null;
+    studioUpdatesChannelId: string | null;
+    sentinelRepository: string;
+    studioRepository: string | null;
+    studioBranch: string;
+    lastSentinelMajorVersion: number | null;
+    lastStudioMajorVersion: number | null;
     suggestionsChannelId: string | null;
     ticketPanelChannelId: string | null;
     ticketCategoryId: string | null;
@@ -83,6 +90,13 @@ function normalizeConfig(
         unverifiedRoleId: config.unverifiedRoleId ?? optionalEnv("UNVERIFIED_ROLE_ID") ?? null,
         applicationChannelId: config.applicationChannelId ?? optionalEnv("APPLICATIONS_CHANNEL_ID") ?? null,
         announcementsChannelId: config.announcementsChannelId ?? optionalEnv("ANNOUNCEMENTS_CHANNEL_ID") ?? null,
+        sentinelUpdatesChannelId: config.sentinelUpdatesChannelId ?? null,
+        studioUpdatesChannelId: config.studioUpdatesChannelId ?? null,
+        sentinelRepository: config.sentinelRepository || "RobinvanderSchaaf/Greybox-Sentinel",
+        studioRepository: config.studioRepository ?? "RobinvanderSchaaf/Prototyping",
+        studioBranch: config.studioBranch || "main",
+        lastSentinelMajorVersion: config.lastSentinelMajorVersion ?? null,
+        lastStudioMajorVersion: config.lastStudioMajorVersion ?? null,
         suggestionsChannelId: config.suggestionsChannelId ?? optionalEnv("SUGGESTIONS_CHANNEL_ID") ?? null,
         ticketPanelChannelId: config.ticketPanelChannelId ?? optionalEnv("TICKET_PANEL_CHANNEL_ID") ?? null,
         ticketCategoryId: config.ticketCategoryId ?? optionalEnv("TICKET_CATEGORY_ID") ?? null,
@@ -131,6 +145,13 @@ function defaultsForGuild(): Omit<GuildConfigSettings, "guildId"> {
         unverifiedRoleId: optionalEnv("UNVERIFIED_ROLE_ID") ?? null,
         applicationChannelId: optionalEnv("APPLICATIONS_CHANNEL_ID") ?? null,
         announcementsChannelId: optionalEnv("ANNOUNCEMENTS_CHANNEL_ID") ?? null,
+        sentinelUpdatesChannelId: null,
+        studioUpdatesChannelId: null,
+        sentinelRepository: "RobinvanderSchaaf/Greybox-Sentinel",
+        studioRepository: "RobinvanderSchaaf/Prototyping",
+        studioBranch: "main",
+        lastSentinelMajorVersion: null,
+        lastStudioMajorVersion: null,
         suggestionsChannelId: optionalEnv("SUGGESTIONS_CHANNEL_ID") ?? null,
         ticketPanelChannelId: optionalEnv("TICKET_PANEL_CHANNEL_ID") ?? null,
         ticketCategoryId: optionalEnv("TICKET_CATEGORY_ID") ?? null,

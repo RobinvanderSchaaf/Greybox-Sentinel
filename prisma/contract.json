@@ -723,6 +723,20 @@
                   "kind": "scalar"
                 }
               },
+              "lastSentinelMajorVersion": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "lastStudioMajorVersion": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
               "linkProtection": {
                 "nullable": false,
                 "type": {
@@ -787,10 +801,45 @@
                   "kind": "scalar"
                 }
               },
+              "sentinelRepository": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "sentinelUpdatesChannelId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "spamProtection": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "studioBranch": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "studioRepository": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "studioUpdatesChannelId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -1069,6 +1118,12 @@
                 "inviteProtection": {
                   "column": "inviteProtection"
                 },
+                "lastSentinelMajorVersion": {
+                  "column": "lastSentinelMajorVersion"
+                },
+                "lastStudioMajorVersion": {
+                  "column": "lastStudioMajorVersion"
+                },
                 "linkProtection": {
                   "column": "linkProtection"
                 },
@@ -1096,8 +1151,23 @@
                 "selfAssignableRoleIds": {
                   "column": "selfAssignableRoleIds"
                 },
+                "sentinelRepository": {
+                  "column": "sentinelRepository"
+                },
+                "sentinelUpdatesChannelId": {
+                  "column": "sentinelUpdatesChannelId"
+                },
                 "spamProtection": {
                   "column": "spamProtection"
+                },
+                "studioBranch": {
+                  "column": "studioBranch"
+                },
+                "studioRepository": {
+                  "column": "studioRepository"
+                },
+                "studioUpdatesChannelId": {
+                  "column": "studioUpdatesChannelId"
                 },
                 "suggestionsChannelId": {
                   "column": "suggestionsChannelId"
@@ -3003,6 +3073,16 @@
                   "nativeType": "bool",
                   "nullable": false
                 },
+                "lastSentinelMajorVersion": {
+                  "codecId": "pg/int4@1",
+                  "nativeType": "int4",
+                  "nullable": true
+                },
+                "lastStudioMajorVersion": {
+                  "codecId": "pg/int4@1",
+                  "nativeType": "int4",
+                  "nullable": true
+                },
                 "linkProtection": {
                   "codecId": "pg/bool@1",
                   "default": {
@@ -3080,6 +3160,20 @@
                   ],
                   "nullable": true
                 },
+                "sentinelRepository": {
+                  "codecId": "pg/text@1",
+                  "default": {
+                    "kind": "literal",
+                    "value": "RobinvanderSchaaf/Greybox-Sentinel"
+                  },
+                  "nativeType": "text",
+                  "nullable": false
+                },
+                "sentinelUpdatesChannelId": {
+                  "codecId": "pg/text@1",
+                  "nativeType": "text",
+                  "nullable": true
+                },
                 "spamProtection": {
                   "codecId": "pg/bool@1",
                   "default": {
@@ -3088,6 +3182,25 @@
                   },
                   "nativeType": "bool",
                   "nullable": false
+                },
+                "studioBranch": {
+                  "codecId": "pg/text@1",
+                  "default": {
+                    "kind": "literal",
+                    "value": "main"
+                  },
+                  "nativeType": "text",
+                  "nullable": false
+                },
+                "studioRepository": {
+                  "codecId": "pg/text@1",
+                  "nativeType": "text",
+                  "nullable": true
+                },
+                "studioUpdatesChannelId": {
+                  "codecId": "pg/text@1",
+                  "nativeType": "text",
+                  "nullable": true
                 },
                 "suggestionsChannelId": {
                   "codecId": "pg/text@1",
@@ -4406,7 +4519,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "6497768867778936e3d27b4783dcdf7c40ff71b246d15a5f5ea644a02a18457d"
+    "storageHash": "807adc8a66f7e881fa511d2b31da633ba61c00f8946797de0e6a3d74c1744f75"
   },
   "execution": {
     "executionHash": "9ce272549dd45cf14c99a2d62616cbd3f30e73e70c8023a21b36adf7b21009e7",

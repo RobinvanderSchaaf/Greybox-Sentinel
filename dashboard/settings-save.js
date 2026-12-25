@@ -1,5 +1,5 @@
 (() => {
-  const formIds = ["onboardingForm", "xpForm", "automodForm", "featureForm", "protectionForm", "blockedTermsForm", "rewardForm", "shopForm"];
+  const formIds = ["onboardingForm", "xpForm", "automodForm", "featureForm", "protectionForm", "blockedTermsForm", "rewardForm", "shopForm", "updatesForm"];
   const dirty = new Set();
   const byId = (id) => document.getElementById(id);
   const values = (id) => [...byId(id).selectedOptions].map((option) => option.value).filter(Boolean);
@@ -12,6 +12,7 @@
     blockedTermsForm: "blockedTermsStatus",
     rewardForm: null,
     shopForm: null,
+    updatesForm: "updatesStatus",
   };
   const button = document.createElement("button");
   button.id = "floatingSaveChanges";
@@ -115,6 +116,14 @@
       warnBanThreshold: Number(byId("warnBanThreshold").value),
     };
     if (formId === "blockedTermsForm") return { action: "blocked-terms", terms: byId("blockedTerms").value };
+    if (formId === "updatesForm") return {
+      action: "repo-updates",
+      sentinelRepository: byId("sentinelRepository").value,
+      sentinelUpdatesChannelId: byId("sentinelUpdatesChannel").value,
+      studioRepository: byId("studioRepository").value,
+      studioBranch: byId("studioBranch").value,
+      studioUpdatesChannelId: byId("studioUpdatesChannel").value,
+    };
     if (formId === "rewardForm") return {
       action: "save-reward",
       level: Number(byId("rewardLevel").value),
@@ -158,6 +167,7 @@
       { ids: ["blockedTermsForm"], active: initialDirty.includes("blockedTermsForm") },
       { ids: ["rewardForm"], active: initialDirty.includes("rewardForm") },
       { ids: ["shopForm"], active: initialDirty.includes("shopForm") },
+      { ids: ["updatesForm"], active: initialDirty.includes("updatesForm") },
     ].filter((group) => group.active);
     const controls = [...new Set(initialDirty.map((id) => byId(id)).filter(Boolean))]
       .flatMap((form) => [...form.querySelectorAll("input,select,textarea")]);
@@ -177,7 +187,7 @@
         }
         refreshButton();
       }
-      if (initialDirty.includes("rewardForm") || initialDirty.includes("shopForm")) {
+      if (initialDirty.includes("rewardForm") || initialDirty.includes("shopForm") || initialDirty.includes("updatesForm")) {
         window.location.reload();
         return;
       }
