@@ -12,7 +12,7 @@ import { toDatabaseDateTime, toJsDate } from "./timestamps.js";
 function eventEmbed(event: { title: string; description: string; startAt: unknown }, attendees: number): EmbedBuilder {
   const startAt = toJsDate(event.startAt);
   return new EmbedBuilder()
-    .setColor(0x8b5cf6)
+    .setColor(0x858b96)
     .setTitle(`📅 ${event.title}`)
     .setDescription(`${event.description}\n\n**Starts:** <t:${Math.floor(startAt.getTime() / 1000)}:F> (<t:${Math.floor(startAt.getTime() / 1000)}:R>)\n**Going:** ${attendees}`)
     .setFooter({ text: "Tap RSVP to let the community know you're coming." });

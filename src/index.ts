@@ -9,6 +9,7 @@ import {
   EmbedBuilder,
   Events,
   GatewayIntentBits,
+  ActivityType,
   PermissionFlagsBits,
   SlashCommandBuilder,
   TextChannel,
@@ -244,7 +245,8 @@ async function handleUnexpectedInteractionError(
 }
 
 client.once(Events.ClientReady, async (readyClient) => {
-  console.log(`🟣 ${readyClient.user.tag} is online.`);
+  readyClient.user.setPresence({ activities: [{ name: "Greybox Studios", type: ActivityType.Watching }], status: "online" });
+  console.log(`[Greybox Core] ${readyClient.user.tag} is online as Greybox Sentinel.`);
 
   console.log("🔄 Starting automatic member resync...");
 
@@ -257,7 +259,7 @@ client.once(Events.ClientReady, async (readyClient) => {
       const unverifiedRoleId = onboardingConfig.unverifiedRoleId;
 
       if (!residentRoleId || !unverifiedRoleId) {
-        console.log(`ℹ️ Member resync skipped for ${guild.name}: configure both Resident and Unverified roles in VoidBot settings.`);
+        console.log(`ℹ️ Member resync skipped for ${guild.name}: configure both Resident and Unverified roles in Greybox Sentinel settings.`);
         continue;
       }
 
@@ -310,7 +312,7 @@ client.on(Events.GuildMemberAdd, async (member) => {
       );
 
       if (botMember.permissions.has(PermissionFlagsBits.ManageRoles) && unverifiedRole && isSafeAssignableRole(unverifiedRole, botMember)) {
-        await member.roles.add(unverifiedRole, "VoidBot member onboarding").catch((error) => {
+        await member.roles.add(unverifiedRole, "Greybox Sentinel member onboarding").catch((error) => {
           console.error(`❌ Could not assign Unverified role to ${member.id}:`, error);
         });
       } else {
@@ -335,16 +337,16 @@ client.on(Events.GuildMemberAdd, async (member) => {
         canBotWriteToChannel(welcomeChannel as TextChannel, botMember, true)
       ) {
         await (welcomeChannel as TextChannel).send({
-          content: `🟣 Welcome to the Void, <@${member.id}>.`,
+          content: `Welcome to Greybox Studios, <@${member.id}>.`,
           embeds: [
             new EmbedBuilder()
-              .setColor(0x8b5cf6)
+              .setColor(0x858b96)
               .setTitle("◉ NEW SIGNAL DETECTED")
               .setDescription(
                 [
                   `Welcome **${member.user.username}**.`,
                   "",
-                  "You've entered **VoidZer0**.",
+                  "You've entered **Greybox Sentinel**.",
                   "",
                   verificationConfigured
                     ? `📜 Read ${rulesChannel ? `<#${rulesChannel.id}>` : "the rules"} and click **I AGREE & ENTER** to unlock the server.`
@@ -354,7 +356,7 @@ client.on(Events.GuildMemberAdd, async (member) => {
                 ].join("\n"),
               )
               .setFooter({
-                text: "VoidZer0 • Enter the Void",
+                text: "Greybox Sentinel • Greybox Studios",
               }),
           ],
           allowedMentions: {
@@ -370,7 +372,7 @@ client.on(Events.GuildMemberAdd, async (member) => {
       [`**User:** ${member.user.tag}`, `**User ID:** \`${member.id}\``].join(
         "\n",
       ),
-      0x22c55e,
+      0x4f9d79,
     );
   } catch (error) {
     console.error(`❌ Join handler failed: ${safeErrorMessage(error)}`);
@@ -394,7 +396,7 @@ client.on(Events.GuildMemberRemove, async (member) => {
         member.user.createdTimestamp / 1000,
       )}:F>`,
     ].join("\n"),
-    0xef4444,
+    0xc85f6b,
   );
 });
 
@@ -586,7 +588,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
         !isSafeAssignableRole(residentRole, botMember)
       ) {
         await interaction.reply({
-          content: "❌ VoidBot needs Manage Roles, and both verification roles must be below the bot and safe to assign.",
+          content: "❌ Greybox Sentinel needs Manage Roles, and both verification roles must be below the bot and safe to assign.",
           ephemeral: true,
         });
         return;
@@ -606,7 +608,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
       const rolesChannel = interaction.guild.channels.cache.find((channel) => channel.type === ChannelType.GuildText && /^(roles|self-roles|choose-roles)$/i.test(channel.name));
       await interaction.reply({
-        content: `🟣 **Welcome to the Void.** You're officially a Resident.${rolesChannel ? ` Choose your interests in <#${rolesChannel.id}>.` : " You can now see the server channels."}`,
+        content: `**Welcome to Greybox Studios.** You're officially a Resident.${rolesChannel ? ` Choose your interests in <#${rolesChannel.id}>.` : " You can now see the server channels."}`,
         ephemeral: true,
         allowedMentions: { parse: [] },
       });
@@ -618,7 +620,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
           `**User:** ${interaction.user.tag}`,
           `**User ID:** \`${interaction.user.id}\``,
         ].join("\n"),
-        0x22c55e,
+        0x4f9d79,
       );
 
       return;
@@ -784,7 +786,7 @@ client.on(Events.MessageCreate, async (message) => {
           await db.orm.public.Warning.create({
             guildId: message.guild.id,
             userId: message.author.id,
-            moderatorId: client.user?.id ?? "VoidBot",
+            moderatorId: client.user?.id ?? "Greybox Sentinel",
             reason: "Automatic action: prohibited language",
           });
           if (filterConfig.blockedTermAction === "timeout" && message.member?.moderatable) {
@@ -805,7 +807,7 @@ client.on(Events.MessageCreate, async (message) => {
           `**Channel:** ${message.channel}`,
           `**Action:** ${removed ? "Message deleted" : "Could not delete; permission check required"}`,
         ].join("\n"),
-        0xef4444,
+        0xc85f6b,
       );
       return;
     }
@@ -869,7 +871,7 @@ client.on(Events.MessageCreate, async (message) => {
           }
         }
 
-        await db.orm.public.Warning.create({ guildId: message.guild.id, userId: message.author.id, moderatorId: client.user?.id ?? "VoidBot", reason: "Automatic spam protection" });
+        await db.orm.public.Warning.create({ guildId: message.guild.id, userId: message.author.id, moderatorId: client.user?.id ?? "Greybox Sentinel", reason: "Automatic spam protection" });
         const spamWarnings = await db.orm.public.Warning.where({ guildId: message.guild.id, userId: message.author.id }).all();
         const warningCount = spamWarnings.length;
         let punishment = canDelete ? "Spam messages deleted" : "Messages could not be deleted";
@@ -894,7 +896,7 @@ client.on(Events.MessageCreate, async (message) => {
             `**Action:** ${punishment}`,
             "**Detection:** 6 messages within 5 seconds",
           ].join("\n"),
-          0xef4444,
+          0xc85f6b,
         );
 
         spamTracker.delete(key);
@@ -935,7 +937,7 @@ client.on(Events.MessageCreate, async (message) => {
             `**Channel:** ${message.channel}`,
             `**Reason:** Discord invite link`,
           ].join("\n"),
-          0xef4444,
+          0xc85f6b,
         );
       }
     }

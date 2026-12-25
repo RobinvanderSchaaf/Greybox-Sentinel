@@ -16,7 +16,7 @@ export function suggestionEmbed(input: {
     DECLINED: "❌ Declined",
   };
   const embed = new EmbedBuilder()
-    .setColor(input.status === "ACCEPTED" ? 0x22c55e : input.status === "DECLINED" ? 0xef4444 : 0x8b5cf6)
+    .setColor(input.status === "ACCEPTED" ? 0x4f9d79 : input.status === "DECLINED" ? 0xc85f6b : 0x858b96)
     .setTitle(input.title.slice(0, 256))
     .setDescription(input.description.slice(0, 4000))
     .addFields(
@@ -43,10 +43,10 @@ export function suggestionPanel(): {
 } {
   return {
     embeds: [new EmbedBuilder()
-      .setColor(0x8b5cf6)
+      .setColor(0x858b96)
       .setTitle("✨ Share an idea")
       .setDescription("Have an idea to improve the server? Send it to the staff team here.\n\nUse the button below to submit an idea. The community can vote, and staff will post updates as it is reviewed.")
-      .setFooter({ text: "VoidZer0 • Suggestions" })],
+      .setFooter({ text: "Greybox Sentinel • Suggestions" })],
     components: [new ActionRowBuilder<ButtonBuilder>().addComponents(
       new ButtonBuilder().setCustomId("suggestion:open").setLabel("Submit a suggestion").setEmoji("💡").setStyle(ButtonStyle.Primary),
     )],

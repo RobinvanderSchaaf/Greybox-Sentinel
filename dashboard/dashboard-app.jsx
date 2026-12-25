@@ -3,16 +3,16 @@ import { createRoot } from "react-dom/client";
 import MusicDashboard from "./music-app.jsx";
 
 const navigation = [
-  { label: "Overview", links: [["Setup guide", "/"]] },
-  { label: "Workspace", links: [["Suggestions", "/suggestions"], ["Moderation", "/moderation"], ["Members", "/members"], ["Community", "/community"], ["Music", "/music"]] },
-  { label: "Administration", links: [["Audit history", "/audit"], ["Settings", "/settings"]] },
+  { label: "Nexus", links: [["Overview", "/"]] },
+  { label: "Operations", links: [["Moderation", "/moderation"], ["Members", "/members"], ["Suggestions", "/suggestions"], ["Community", "/community"], ["Music", "/music"]] },
+  { label: "Control", links: [["Audit history", "/audit"], ["Settings", "/settings"]] },
 ];
 
 function DashboardNavigation() {
   const currentPath = window.location.pathname;
   const activePath = /^\/members\/\d{17,20}$/.test(currentPath) ? "/members" : currentPath;
   return <>
-    <a className="brand" href="/"><span className="mark">◉</span><span>COMMUNITY BOT</span></a>
+    <a className="brand" href="/" aria-label="Greybox Nexus home"><img className="brand-logo" src="/greybox-logo.png" alt="" /><span>GREYBOX NEXUS</span></a>
     <nav className="nav" aria-label="Main navigation">
       {navigation.map((section) => <section className="nav-section" key={section.label}>
         <div className="nav-label">{section.label}</div>
@@ -21,7 +21,7 @@ function DashboardNavigation() {
         </a>)}
       </section>)}
     </nav>
-    <div className="side-note">Server workspace<br />Bot tools and configuration</div>
+    <div className="side-note">GREYBOX STUDIOS<br />Sentinel control plane</div>
   </>;
 }
 

@@ -15,7 +15,7 @@ import { toDatabaseDateTime, toJsDate } from "./timestamps.js";
 function giveawayEmbed(prize: string, endAt: unknown, winners: number, entrants: number, ended = false, canceled = false): EmbedBuilder {
   const endSeconds = Math.floor(toJsDate(endAt).getTime() / 1000);
   return new EmbedBuilder()
-    .setColor(ended ? 0x6b7280 : 0xf59e0b)
+    .setColor(ended ? 0x6b7280 : 0xc99a50)
     .setTitle(canceled ? "Giveaway canceled" : ended ? "🎉 Giveaway ended" : "🎉 Giveaway")
     .setDescription(`**Prize:** ${prize}\n**Winners:** ${winners}\n**Entries:** ${entrants}\n${canceled ? "**Status:** Canceled" : `**${ended ? "Ended" : "Ends"}:** <t:${endSeconds}:F> (<t:${endSeconds}:R>)`}`)
     .setFooter({ text: canceled ? "This giveaway was canceled." : ended ? "Thanks for entering!" : "Press Enter to join. Winners are drawn automatically." });
@@ -114,7 +114,7 @@ export async function listOpenGiveaways(interaction: ChatInputCommandInteraction
   }
   const rows = await db.orm.public.Giveaway.where({ guildId: interaction.guild.id, status: "OPEN" }).all();
   const active = [...rows].sort((a, b) => toJsDate(a.endAt).getTime() - toJsDate(b.endAt).getTime());
-  const embed = new EmbedBuilder().setColor(0x8b5cf6).setTitle("Active giveaways")
+  const embed = new EmbedBuilder().setColor(0x858b96).setTitle("Active giveaways")
     .setDescription(active.length ? active.slice(0, 20).map((item) => `**${item.prize}** · <#${item.channelId}> · ends <t:${Math.floor(toJsDate(item.endAt).getTime() / 1000)}:R>\nID: \`${item.id}\``).join("\n\n") : "There are no open giveaways.");
   await interaction.reply({ embeds: [embed], ephemeral: true });
 }

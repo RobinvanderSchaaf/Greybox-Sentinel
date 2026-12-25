@@ -50,7 +50,7 @@ export async function execute(
         );
 
         const embed = new EmbedBuilder()
-            .setColor(0x22c55e)
+            .setColor(0x4f9d79)
             .setTitle("🔓 CHANNEL UNLOCKED")
             .setDescription(
                 `<#${channel.id}> has been unlocked.\n\n` +
@@ -62,7 +62,7 @@ export async function execute(
                 inline: true,
             })
             .setFooter({
-                text: "VoidZer0 • Moderation",
+                text: "Greybox Sentinel • Moderation",
             })
             .setTimestamp();
 
@@ -77,7 +77,7 @@ export async function execute(
                 `**Channel:** <#${channel.id}>`,
                 `**Moderator:** <@${interaction.user.id}>`,
             ].join("\n"),
-            0x22c55e
+            0x4f9d79
         );
     } catch (error) {
         console.error(`❌ Failed to unlock channel: ${safeErrorMessage(error)}`);

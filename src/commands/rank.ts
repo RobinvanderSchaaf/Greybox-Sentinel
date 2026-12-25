@@ -36,7 +36,7 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
   const rank = activeRecords.findIndex((row) => row.userId === selectedUser.id);
 
   const embed = new EmbedBuilder()
-    .setColor(0x8b5cf6)
+    .setColor(0x858b96)
     .setAuthor({ name: `${member.displayName}'s Rank`, iconURL: selectedUser.displayAvatarURL() })
     .setThumbnail(selectedUser.displayAvatarURL({ size: 256 }))
     .addFields(

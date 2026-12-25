@@ -368,8 +368,8 @@ function panelPayload(session: MusicSession, ended = false) {
       : `\`${formatSongTime(progress.elapsedSeconds)} elapsed\``
     : "";
   const embed = new EmbedBuilder()
-    .setColor(ended ? 0x64748b : 0x8b5cf6)
-    .setTitle(ended ? "🎵 Music session ended" : "🎵 VoidBot Music")
+    .setColor(ended ? 0x64748b : 0x858b96)
+    .setTitle(ended ? "🎵 Music session ended" : "🎵 Greybox Sentinel Music")
     .setDescription(ended
       ? "This session has stopped. Send a link while in voice to start a new one."
       : current

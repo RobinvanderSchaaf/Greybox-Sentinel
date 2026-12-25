@@ -38,14 +38,14 @@ export async function execute(interaction: ChatInputCommandInteraction) {
 
     if (warnings.length === 0) {
         const embed = new EmbedBuilder()
-            .setColor(0x22c55e)
+            .setColor(0x4f9d79)
             .setTitle("✅ NO WARNINGS")
             .setDescription(
                 `**${user.username}** currently has no warnings.`
             )
             .setThumbnail(user.displayAvatarURL({ size: 256 }))
             .setFooter({
-                text: "VoidBot • Moderation",
+                text: "Greybox Sentinel • Moderation",
             });
 
         await interaction.reply({
@@ -67,7 +67,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
         .join("\n\n");
 
     const embed = new EmbedBuilder()
-        .setColor(0xf59e0b)
+        .setColor(0xc99a50)
         .setTitle("⚠️ MEMBER WARNINGS")
         .setDescription(
             `**Member:** ${user}\n` +
@@ -76,7 +76,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
         )
         .setThumbnail(user.displayAvatarURL({ size: 256 }))
         .setFooter({
-            text: "VoidBot • Moderation",
+            text: "Greybox Sentinel • Moderation",
         })
         .setTimestamp();
 

@@ -129,16 +129,16 @@ export async function execute(
                     `⏱️ Automatically timed out for **${config.warnTimeoutMinutes} minutes** after ${warningCount} warnings.`;
             } else if (warningCount >= config.warnBanThreshold) {
                 escalation =
-                    "⚠️ Ban threshold reached, but VoidBot cannot ban this member.";
+                    "⚠️ Ban threshold reached, but Greybox Sentinel cannot ban this member.";
             } else if (warningCount >= config.warnKickThreshold) {
                 escalation =
-                    "⚠️ Kick threshold reached, but VoidBot cannot kick this member.";
+                    "⚠️ Kick threshold reached, but Greybox Sentinel cannot kick this member.";
             } else if (warningCount >= config.warnLongTimeout) {
                 escalation =
-                    "⚠️ Timeout threshold reached, but VoidBot cannot timeout this member.";
+                    "⚠️ Timeout threshold reached, but Greybox Sentinel cannot timeout this member.";
             } else if (warningCount >= config.warnTimeoutThreshold) {
                 escalation =
-                    "⚠️ Timeout threshold reached, but VoidBot cannot timeout this member.";
+                    "⚠️ Timeout threshold reached, but Greybox Sentinel cannot timeout this member.";
             }
         } catch (punishmentError) {
             const message =
@@ -155,7 +155,7 @@ export async function execute(
         }
 
         const embed = new EmbedBuilder()
-            .setColor(0xf59e0b)
+            .setColor(0xc99a50)
             .setTitle("⚠️ MEMBER WARNED")
             .setDescription(
                 `**${member.user.tag}** has received a warning.`
@@ -188,7 +188,7 @@ export async function execute(
                 }
             )
             .setFooter({
-                text: "VoidZer0 • Moderation",
+                text: "Greybox Sentinel • Moderation",
             })
             .setTimestamp();
 
@@ -208,7 +208,7 @@ export async function execute(
                 `**Reason:** ${reason}`,
                 `**Escalation:** ${escalation}`,
             ].join("\n"),
-            0xf59e0b
+            0xc99a50
         );
     } catch (error) {
         const message =

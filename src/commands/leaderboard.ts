@@ -25,8 +25,8 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
     return `**${index + 1}.** ${name} — **Level ${record.level}** · ${record.xp} XP`;
   });
   const embed = new EmbedBuilder()
-    .setColor(0x8b5cf6)
-    .setTitle("⭐ VoidZer0 XP Leaderboard")
+    .setColor(0x858b96)
+    .setTitle("⭐ Greybox Sentinel XP Leaderboard")
     .setDescription(lines.join("\n"))
     .setFooter({ text: `Showing top ${Math.min(10, activeRecords.length)} of ${activeRecords.length} ranked members · Level first, then XP` })
     .setTimestamp();

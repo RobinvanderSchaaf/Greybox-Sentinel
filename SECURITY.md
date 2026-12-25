@@ -1,6 +1,6 @@
-# VoidBot Security Hardening
+# Greybox Sentinel Security Hardening
 
-This version applies a security hardening pass to the existing VoidBot codebase.
+This version applies a security hardening pass to the existing Greybox Sentinel codebase.
 
 ## Included hardening
 
@@ -22,7 +22,7 @@ This version applies a security hardening pass to the existing VoidBot codebase.
 - `.env`/`.env.*` protection in `.gitignore`.
 - `.env.example` added for safe configuration sharing.
 - `/setup` is now staff-only via `ManageGuild`.
-- Configured onboarding roles and channels are checked before VoidBot uses them.
+- Configured onboarding roles and channels are checked before Greybox Sentinel uses them.
 - Parameterized SQL remains in place for warning deletion.
 
 ## Required after replacing the old project

@@ -11,7 +11,7 @@ import {
 
 export const data = new SlashCommandBuilder()
     .setName("setup")
-    .setDescription("Set up VoidZer0 server features.")
+    .setDescription("Set up Greybox Sentinel server features.")
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild);
 
 export async function execute(interaction: ChatInputCommandInteraction) {
@@ -32,11 +32,11 @@ export async function execute(interaction: ChatInputCommandInteraction) {
     }
 
     const embed = new EmbedBuilder()
-        .setColor(0x8b5cf6)
-    .setTitle("🟣 VOIDZER0 — START HERE")
+        .setColor(0x858b96)
+    .setTitle("⚙️ GREYBOX SENTINEL — START HERE")
         .setDescription(
             [
-                "Welcome to the Void.",
+                "Greybox Sentinel is online and ready to help you get started.",
                 "",
                 "**Your first steps**",
                 "1. Read and follow the rules below.",
@@ -59,7 +59,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
             ].join("\n")
         )
         .setFooter({
-            text: "VoidZer0 • Enter the Void",
+            text: "Greybox Sentinel • Greybox Studios",
         });
 
     const button = new ButtonBuilder()

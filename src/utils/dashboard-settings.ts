@@ -40,11 +40,7 @@ async function requireSettingsAccess(client: Client, guildId: string, user: Dash
   const member = await guild.members.fetch(user.id).catch(() => null);
   if (!member) return null;
   if (member.id === guild.ownerId) return { guild, member };
-  const config = await getOrCreateGuildConfig(guildId);
-  const isConfiguredDashboardStaff = config.dashboardStaffRoleIds.length
-    ? config.dashboardStaffRoleIds.some((roleId) => member.roles.cache.has(roleId))
-    : member.permissions.has(PermissionFlagsBits.ManageGuild);
-  if (!isConfiguredDashboardStaff) return null;
+  if (!member.permissions.has(PermissionFlagsBits.ManageGuild)) return null;
   return { guild, member };
 }
 
@@ -110,19 +106,6 @@ export async function handleSettingsApi(
           kickThreshold: config.warnKickThreshold,
           banThreshold: config.warnBanThreshold,
         },
-        branding: {
-          botName: config.dashboardBotName,
-          staffRoleIds: config.dashboardStaffRoleIds,
-          communityName: config.dashboardCommunityName,
-          currencyName: config.dashboardCurrencyName,
-          theme: config.dashboardTheme,
-          accentColor: config.dashboardAccentColor,
-          backgroundColor: config.dashboardBackgroundColor,
-          panelColor: config.dashboardPanelColor,
-          textColor: config.dashboardTextColor,
-          logoUrl: config.dashboardLogoUrl,
-          backgroundImageUrl: config.dashboardBackgroundImageUrl,
-        },
         applicationChannelId: config.applicationChannelId,
         onboarding: {
           welcomeChannelId: config.welcomeChannelId,
@@ -171,75 +154,6 @@ export async function handleSettingsApi(
   try {
     const body = await readBody(request);
     const action = body.action;
-    if (action === "branding") {
-      const botName = typeof body.botName === "string" ? body.botName.trim() : "";
-      const communityName = typeof body.communityName === "string" ? body.communityName.trim() : "";
-      const currencyName = typeof body.currencyName === "string" ? body.currencyName.trim() : "";
-      const theme = body.theme;
-      const staffRoleIds = Array.isArray(body.staffRoleIds) ? body.staffRoleIds.filter((id): id is string => typeof id === "string") : [];
-      const colorFields = ["accentColor", "backgroundColor", "panelColor", "textColor"] as const;
-      if (botName.length < 2 || botName.length > 48 || communityName.length < 2 || communityName.length > 48 || currencyName.length < 2 || currencyName.length > 24 || !["neutral", "void", "custom"].includes(String(theme))) {
-        json(response, 400, { error: "Enter valid names and choose a supported dashboard theme." });
-        return true;
-      }
-      if ([botName, communityName, currencyName].some((value) => containsBlockedTerm(value, guildId))) {
-        json(response, 400, { error: "Remove prohibited language from dashboard names." });
-        return true;
-      }
-      if (staffRoleIds.length > 25 || staffRoleIds.some((id) => !guild.roles.cache.has(id) || id === guild.id)) {
-        json(response, 400, { error: "Choose up to 25 roles from this server for dashboard access." });
-        return true;
-      }
-      const currentConfig = await getOrCreateGuildConfig(guildId);
-      const currentStaffRoles = [...currentConfig.dashboardStaffRoleIds].sort();
-      const requestedStaffRoles = [...new Set(staffRoleIds)].sort();
-      const changesStaffAccess = currentStaffRoles.join(",") !== requestedStaffRoles.join(",");
-      if (changesStaffAccess && member.id !== guild.ownerId && !member.permissions.has(PermissionFlagsBits.ManageGuild)) {
-        json(response, 403, { error: "Only the server owner or a member with Manage Server can change dashboard staff roles." });
-        return true;
-      }
-      const colors: Record<string, string> = {};
-      for (const field of colorFields) {
-        const value = body[field];
-        if (typeof value !== "string" || !/^#[0-9a-fA-F]{6}$/.test(value)) {
-          json(response, 400, { error: "Choose valid six-digit colors." });
-          return true;
-        }
-        colors[field] = value.toLowerCase();
-      }
-      const imageUrl = (value: unknown): string => {
-        if (value === "" || value === null || value === undefined) return "";
-        if (typeof value !== "string" || value.length > 500) throw new Error("Image URLs must be under 500 characters.");
-        const parsed = new URL(value);
-        if (parsed.protocol !== "https:" || parsed.username || parsed.password) throw new Error("Use a public HTTPS image URL.");
-        return parsed.toString();
-      };
-      let logoUrl: string;
-      let backgroundImageUrl: string;
-      try {
-        logoUrl = imageUrl(body.logoUrl);
-        backgroundImageUrl = imageUrl(body.backgroundImageUrl);
-      } catch (error) {
-        json(response, 400, { error: error instanceof Error ? error.message : "Use public HTTPS image links." });
-        return true;
-      }
-      await updateGuildConfig(guildId, {
-        dashboardBotName: botName,
-        dashboardStaffRoleIds: [...new Set(staffRoleIds)],
-        dashboardCommunityName: communityName,
-        dashboardCurrencyName: currencyName,
-        dashboardTheme: String(theme),
-        dashboardAccentColor: colors.accentColor!,
-        dashboardBackgroundColor: colors.backgroundColor!,
-        dashboardPanelColor: colors.panelColor!,
-        dashboardTextColor: colors.textColor!,
-        dashboardLogoUrl: logoUrl,
-        dashboardBackgroundImageUrl: backgroundImageUrl,
-      });
-      await writeDashboardAudit(guildId, user.id, "Dashboard appearance changed", null, `Theme set to ${theme}; dashboard names and appearance updated.`);
-      json(response, 200, { message: "Dashboard appearance saved." });
-      return true;
-    }
     if (action === "features") {
       const channelFields = ["modLogChannelId", "announcementsChannelId", "suggestionsChannelId", "ticketPanelChannelId", "ticketLogChannelId"] as const;
       const updates: Record<string, unknown> = {};

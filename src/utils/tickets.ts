@@ -180,7 +180,7 @@ function getStaffRoles(guild: Guild) {
   }
 
   const zeroCoreRole = guild.roles.cache.find(
-    (role) => role.name.toLowerCase() === "zerocore",
+    (role) => ["greybox core", "zerocore"].includes(role.name.toLowerCase()),
   );
   if (zeroCoreRole) {
     return guild.roles.cache
@@ -236,7 +236,7 @@ function panelPayload() {
   return {
     content: [
       "🎫 **Support Tickets**",
-      "Choose an option below and answer a few questions. VoidBot will then create a private channel for you and the staff team.",
+      "Choose an option below and answer a few questions. Greybox Sentinel will then create a private channel for you and the staff team.",
     ].join("\n"),
     embeds: [],
     components: [new ActionRowBuilder<ButtonBuilder>().addComponents(buttons)],
@@ -340,7 +340,7 @@ export async function ensureTicketPanel(guild: Guild): Promise<void> {
     }
   } catch (error) {
     console.error(
-      `❌ Tickets: couldn't post the panel in #${channel.name}. Give VoidBot View Channel, Read Message History, and Send Messages.`,
+      `❌ Tickets: couldn't post the panel in #${channel.name}. Give Greybox Sentinel View Channel, Read Message History, and Send Messages.`,
       error,
     );
   }
@@ -507,7 +507,7 @@ export async function handleTicketButton(interaction: ButtonInteraction): Promis
       allowedMentions: { users: [interaction.user.id] },
     });
     await interaction.reply({ content: `Ticket reopened: ${channel}`, ephemeral: true });
-    void sendModLog(guild, "🎫 TICKET REOPENED", `**Ticket:** #${channel.name}\n**Reopened by:** ${interaction.user.tag} (<@${interaction.user.id}>)`, 0x3b82f6);
+    void sendModLog(guild, "🎫 TICKET REOPENED", `**Ticket:** #${channel.name}\n**Reopened by:** ${interaction.user.tag} (<@${interaction.user.id}>)`, 0x858b96);
     return;
   }
 
@@ -534,7 +534,7 @@ export async function handleTicketButton(interaction: ButtonInteraction): Promis
       const logChannel = await findOrCreateTicketLog(guild);
       await logChannel.send({
         embeds: [new EmbedBuilder()
-          .setColor(0x8b5cf6)
+          .setColor(0x858b96)
           .setTitle("Ticket Closed")
           .setDescription(`**Ticket:** #${channel.name}\n**Closed by:** <@${interaction.user.id}>`)
           .setTimestamp()],
@@ -567,7 +567,7 @@ export async function handleTicketButton(interaction: ButtonInteraction): Promis
         content: `🔒 Ticket closed. It will be deleted in ${deleteDelaySeconds} seconds. Reopen it during that time if needed. Transcript saved in ${logChannel}.`,
         components: [new ActionRowBuilder<ButtonBuilder>().addComponents(reopenButton)],
       });
-      void sendModLog(guild, "🎫 TICKET CLOSED", `**Ticket:** #${channel.name}\n**Closed by:** ${interaction.user.tag} (<@${interaction.user.id}>)\n**Transcript:** ${logChannel}`, 0x8b5cf6);
+      void sendModLog(guild, "🎫 TICKET CLOSED", `**Ticket:** #${channel.name}\n**Closed by:** ${interaction.user.tag} (<@${interaction.user.id}>)\n**Transcript:** ${logChannel}`, 0x858b96);
       const timer = setTimeout(() => {
         pendingTicketDeletions.delete(channel.id);
         void channel.delete(`Delete closed ticket after the ${deleteDelaySeconds}-second grace period`).catch((error) => {
@@ -578,7 +578,7 @@ export async function handleTicketButton(interaction: ButtonInteraction): Promis
     } catch (error) {
       console.error("❌ Tickets: couldn't save the transcript or close the ticket.", error);
       const detail = error instanceof Error ? error.message.slice(0, 250) : "Unknown error";
-      await interaction.editReply({ content: `❌ I couldn't save the transcript or close the ticket, so it was left open. Check VoidBot's access to ticket history, #ticketslog, and channel permissions. Details: ${detail}` });
+      await interaction.editReply({ content: `❌ I couldn't save the transcript or close the ticket, so it was left open. Check Greybox Sentinel's access to ticket history, #ticketslog, and channel permissions. Details: ${detail}` });
     }
     return;
   }
@@ -613,7 +613,7 @@ export async function handleTicketButton(interaction: ButtonInteraction): Promis
       const content = `${interaction.message.content}\n\n👤 **Claimed by:** <@${interaction.user.id}>`;
       await interaction.message.edit({ content, components: [ticketControls(kindForAction, interaction.user.id, hasAppealDecision(interaction.message.content))] });
       await interaction.reply({ content: "You claimed this ticket.", ephemeral: true });
-      void sendModLog(guild, "🎫 TICKET CLAIMED", `**Ticket:** #${ticketChannel.name}\n**Claimed by:** ${interaction.user.tag} (<@${interaction.user.id}>)`, 0x3b82f6);
+      void sendModLog(guild, "🎫 TICKET CLAIMED", `**Ticket:** #${ticketChannel.name}\n**Claimed by:** ${interaction.user.tag} (<@${interaction.user.id}>)`, 0x858b96);
       return;
     }
     const claimedBy = interaction.customId.split(":")[2];
@@ -624,7 +624,7 @@ export async function handleTicketButton(interaction: ButtonInteraction): Promis
     const content = interaction.message.content.replace(/\n\n👤 \*\*Claimed by:\*\* <@!?\d+>/, "");
     await interaction.message.edit({ content, components: [ticketControls(kindForAction, undefined, hasAppealDecision(interaction.message.content))] });
     await interaction.reply({ content: "Ticket unclaimed.", ephemeral: true });
-    void sendModLog(guild, "🎫 TICKET UNCLAIMED", `**Ticket:** #${ticketChannel.name}\n**Unclaimed by:** ${interaction.user.tag} (<@${interaction.user.id}>)`, 0x3b82f6);
+    void sendModLog(guild, "🎫 TICKET UNCLAIMED", `**Ticket:** #${ticketChannel.name}\n**Unclaimed by:** ${interaction.user.tag} (<@${interaction.user.id}>)`, 0x858b96);
     return;
   }
 
@@ -672,7 +672,7 @@ export async function handleTicketButton(interaction: ButtonInteraction): Promis
       : undefined;
     await interaction.message.edit({ content, components: [ticketControls("unban", claimantId, true)] });
     await interaction.reply({ content: approved ? `Appeal approved; <@${targetId}> was unbanned.` : "Appeal denied and recorded.", ephemeral: true });
-    void sendModLog(guild, `⚖️ UNBAN APPEAL ${approved ? "APPROVED" : "DENIED"}`, `**Ticket:** #${ticketChannel.name}\n**Account:** ${targetId ? `<@${targetId}> (${targetId})` : "Not applicable"}\n**Decision by:** ${interaction.user.tag} (<@${interaction.user.id}>)`, approved ? 0x22c55e : 0xef4444);
+    void sendModLog(guild, `⚖️ UNBAN APPEAL ${approved ? "APPROVED" : "DENIED"}`, `**Ticket:** #${ticketChannel.name}\n**Account:** ${targetId ? `<@${targetId}> (${targetId})` : "Not applicable"}\n**Decision by:** ${interaction.user.tag} (<@${interaction.user.id}>)`, approved ? 0x4f9d79 : 0xc85f6b);
     return;
   }
 
@@ -743,7 +743,7 @@ export async function handleTicketModal(interaction: ModalSubmitInteraction): Pr
       allowedMentions: { users: [member.id, interaction.user.id] },
     });
     await interaction.reply({ content: `Added ${member} to ${channel}.`, ephemeral: true });
-    void sendModLog(interaction.guild, "🎫 TICKET PARTICIPANT ADDED", `**Ticket:** #${channel.name}\n**Member added:** ${member.user.tag} (<@${member.id}>)\n**Added by:** ${interaction.user.tag} (<@${interaction.user.id}>)`, 0x3b82f6);
+    void sendModLog(interaction.guild, "🎫 TICKET PARTICIPANT ADDED", `**Ticket:** #${channel.name}\n**Member added:** ${member.user.tag} (<@${member.id}>)\n**Added by:** ${interaction.user.tag} (<@${interaction.user.id}>)`, 0x858b96);
     return;
   }
 
@@ -855,7 +855,7 @@ export async function handleTicketModal(interaction: ModalSubmitInteraction): Pr
     }
     const member = await guild.members.fetch(interaction.user.id).catch(() => null);
     const statsEmbed = new EmbedBuilder()
-      .setColor(0x8b5cf6)
+      .setColor(0x858b96)
       .setTitle("📊 Member Statistics")
       .setThumbnail(interaction.user.displayAvatarURL({ size: 128 }))
       .addFields(
@@ -867,7 +867,7 @@ export async function handleTicketModal(interaction: ModalSubmitInteraction): Pr
       )
       .setFooter({ text: "Visible to the ticket opener and staff" });
     const detailsEmbed = new EmbedBuilder()
-      .setColor(0x3b82f6)
+      .setColor(0x858b96)
       .setTitle("📝 Ticket Details")
       .addFields(answers);
     await channel.send({
@@ -881,7 +881,7 @@ export async function handleTicketModal(interaction: ModalSubmitInteraction): Pr
       allowedMentions: { users: [interaction.user.id], roles: staffRoleIds },
     });
     await interaction.editReply({ content: `✅ Your private ticket is ready: ${channel}` });
-    void sendModLog(guild, "🎫 TICKET OPENED", `**Ticket:** #${channel.name}\n**Type:** ${TICKET_LABELS[kindValue]}\n**Opened by:** ${interaction.user.tag} (<@${interaction.user.id}>)`, 0x8b5cf6);
+    void sendModLog(guild, "🎫 TICKET OPENED", `**Ticket:** #${channel.name}\n**Type:** ${TICKET_LABELS[kindValue]}\n**Opened by:** ${interaction.user.tag} (<@${interaction.user.id}>)`, 0x858b96);
   } catch (error) {
     if (channel) await channel.delete("Ticket setup failed").catch(() => undefined);
     console.error("❌ Tickets: couldn't create a ticket from the submitted form.", error);

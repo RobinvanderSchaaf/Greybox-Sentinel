@@ -89,7 +89,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
                 `**Warnings removed:** ${removedCount}`,
                 `**Moderator:** ${interaction.user}`,
             ].join("\n"),
-            0x22c55e
+            0x4f9d79
         );
 
         await interaction.reply({

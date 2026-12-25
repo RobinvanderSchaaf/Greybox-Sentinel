@@ -50,7 +50,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
                     `**Channel:** ${interaction.channel}`,
                     `**Moderator:** ${interaction.user}`,
                 ].join("\n"),
-                0x8b5cf6
+                0x858b96
             );
         }
 

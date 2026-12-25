@@ -22,17 +22,17 @@ import { db } from "../prisma/db.js";
 
 export const data = new SlashCommandBuilder()
     .setName("config")
-    .setDescription("Configure VoidBot for this server.")
+    .setDescription("Configure Greybox Sentinel for this server.")
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
     .addSubcommand((subcommand) =>
         subcommand
             .setName("view")
-            .setDescription("View the current VoidBot configuration.")
+            .setDescription("View the current Greybox Sentinel configuration.")
     )
     .addSubcommand((subcommand) =>
         subcommand
             .setName("channels")
-            .setDescription("Configure VoidBot channels.")
+            .setDescription("Configure Greybox Sentinel channels.")
             .addChannelOption((option) =>
                 option
                     .setName("welcome")
@@ -58,7 +58,7 @@ export const data = new SlashCommandBuilder()
     .addSubcommand((subcommand) =>
         subcommand
             .setName("roles")
-            .setDescription("Configure VoidBot roles.")
+            .setDescription("Configure Greybox Sentinel roles.")
             .addRoleOption((option) =>
                 option
                     .setName("welcome")
@@ -195,8 +195,8 @@ export async function execute(interaction: ChatInputCommandInteraction) {
         if (subcommand === "view") {
             const xpRewards = await db.orm.public.XPLevelReward.where({ guildId: interaction.guild.id }).all();
             const embed = new EmbedBuilder()
-                .setColor(0x8b5cf6)
-                .setTitle("⚙️ VOIDBOT CONFIGURATION")
+                .setColor(0x858b96)
+                .setTitle("⚙️ GREYBOX SENTINEL CONFIGURATION")
                 .setDescription(
                     `Current configuration for **${interaction.guild.name}**.`
                 )
@@ -246,7 +246,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
                     }
                 )
                 .setFooter({
-                    text: "VoidZer0 • Server Configuration",
+                    text: "Greybox Sentinel • Server Configuration",
                 })
                 .setTimestamp();
 
@@ -310,7 +310,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
                 }
                 const botMember = await getBotMember(interaction.guild);
                 if (!isSafeAssignableRole(role, botMember)) {
-                    await interaction.reply({ content: "VoidBot cannot safely grant that role. Move it below the bot and remove sensitive permissions.", ephemeral: true });
+                    await interaction.reply({ content: "Greybox Sentinel cannot safely grant that role. Move it below the bot and remove sensitive permissions.", ephemeral: true });
                     return;
                 }
                 const existing = await db.orm.public.XPLevelReward.where({ guildId: interaction.guild.id, level }).all();
@@ -353,7 +353,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
                 ) {
                     await interaction.reply({
                         content:
-                            "❌ I can't use the selected welcome channel. Ensure it is a text channel where VoidBot can view and send messages.",
+                            "❌ I can't use the selected welcome channel. Ensure it is a text channel where Greybox Sentinel can view and send messages.",
                         ephemeral: true,
                     });
                     return;
@@ -371,7 +371,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
                 ) {
                     await interaction.reply({
                         content:
-                            "❌ I can't use the selected mod-log channel. VoidBot needs View Channel, Send Messages and Embed Links.",
+                            "❌ I can't use the selected mod-log channel. Greybox Sentinel needs View Channel, Send Messages and Embed Links.",
                         ephemeral: true,
                     });
                     return;
@@ -383,7 +383,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
             if (applications) {
                 const applicationChannel = applications as unknown as TextChannel;
                 if (applicationChannel.type !== ChannelType.GuildText || !canBotWriteToChannel(applicationChannel, botMember, true)) {
-                    await interaction.reply({ content: "❌ I can't use the selected applications channel. VoidBot needs View Channel, Send Messages and Embed Links.", ephemeral: true });
+                    await interaction.reply({ content: "❌ I can't use the selected applications channel. Greybox Sentinel needs View Channel, Send Messages and Embed Links.", ephemeral: true });
                     return;
                 }
                 updates.applicationChannelId = applications.id;
@@ -407,7 +407,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
                 ]
                     .filter(Boolean)
                     .join("\n"),
-                0x22c55e
+                0x4f9d79
             );
             return;
         }
@@ -426,7 +426,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
 
             const botMember = await getBotMember(interaction.guild);
             if ((welcomeRole || unverifiedRole) && !botMember.permissions.has(PermissionFlagsBits.ManageRoles)) {
-                await interaction.reply({ content: "VoidBot needs Manage Roles before verification roles can be configured.", ephemeral: true });
+                await interaction.reply({ content: "Greybox Sentinel needs Manage Roles before verification roles can be configured.", ephemeral: true });
                 return;
             }
             const updates: {
@@ -442,7 +442,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
                 if (!isSafeAssignableRole(role, botMember)) {
                     await interaction.reply({
                         content:
-                            `❌ **${role.name}** cannot be used by VoidBot. The role must be unmanaged, below VoidBot's highest role, and have no dangerous moderation permissions.`,
+                            `❌ **${role.name}** cannot be used by Greybox Sentinel. The role must be unmanaged, below Greybox Sentinel's highest role, and have no dangerous moderation permissions.`,
                         ephemeral: true,
                     });
                     return;
@@ -476,7 +476,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
                 ]
                     .filter(Boolean)
                     .join("\n"),
-                0x22c55e
+                0x4f9d79
             );
             return;
         }
@@ -529,7 +529,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
                 ]
                     .filter(Boolean)
                     .join("\n"),
-                0x22c55e
+                0x4f9d79
             );
             return;
         }
@@ -623,7 +623,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
                     `**Kick:** ${updated.warnKickThreshold} warnings`,
                     `**Ban:** ${updated.warnBanThreshold} warnings`,
                 ].join("\n"),
-                0x22c55e
+                0x4f9d79
             );
             return;
         }

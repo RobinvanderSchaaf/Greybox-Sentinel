@@ -98,7 +98,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
                 `**Moderator:** ${interaction.user}`,
                 `**Reason:** ${reason}`,
             ].join("\n"),
-            0xef4444
+            0xc85f6b
         );
 
         await interaction.reply({

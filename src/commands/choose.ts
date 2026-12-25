@@ -2,7 +2,7 @@ import { ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js";
 
 export const data = new SlashCommandBuilder()
   .setName("choose")
-  .setDescription("Let VoidBot choose between options.")
+  .setDescription("Let Greybox Sentinel choose between options.")
   .addStringOption((option) => option.setName("option1").setDescription("First option.").setRequired(true).setMaxLength(100))
   .addStringOption((option) => option.setName("option2").setDescription("Second option.").setRequired(true).setMaxLength(100))
   .addStringOption((option) => option.setName("option3").setDescription("Third option.").setMaxLength(100))

@@ -12,7 +12,7 @@ export async function sendModLog(
     guild: Guild,
     title: string,
     description: string,
-    color = 0x8b5cf6
+    color = 0x858b96
 ): Promise<void> {
     try {
         const config = await getOrCreateGuildConfig(guild.id);
@@ -43,7 +43,7 @@ export async function sendModLog(
 
         if (!canBotWriteToChannel(textChannel, botMember, true)) {
             console.error(
-                `❌ VoidBot cannot write embeds in the configured mod-log channel for ${guild.name}.`
+                `❌ Greybox Sentinel cannot write embeds in the configured mod-log channel for ${guild.name}.`
             );
             return;
         }
@@ -54,7 +54,7 @@ export async function sendModLog(
             .setDescription(description.slice(0, 4096))
             .setTimestamp()
             .setFooter({
-                text: "VoidBot • Moderation Log",
+                text: "Greybox Sentinel • Moderation Log",
             });
 
         await textChannel.send({

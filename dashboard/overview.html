@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1014">
+  <title>Overview · Greybox Nexus</title>
+  <link rel="stylesheet" href="/dashboard.css?v=greybox-logo-5">
+</head>
+<body>
+  <section id="login" class="login-wrap hidden">
+    <div class="login-card"><div class="mark">G</div><p class="eyebrow">GREYBOX STUDIOS</p><h1>Greybox Nexus</h1><p>Sign in with an authorized staff account to access Greybox Sentinel controls.</p><a class="login-btn" href="/auth/login">Continue with Discord</a></div>
+  </section>
+  <div id="app" class="layout hidden">
+    <aside id="dashboardSidebar" class="sidebar"></aside>
+    <main>
+      <header class="topbar"><div><p class="eyebrow">GREYBOX CORE · CONTROL CENTER</p><h1 class="title">Nexus overview</h1><p class="subtitle">A clear view of Greybox Sentinel and its active systems.</p></div><div class="overview-header-actions"><a class="button" href="/suggestions">Review suggestions</a><a class="button" href="/moderation">Moderation</a><div class="user-area"><span id="userAvatar" class="avatar" aria-hidden="true">G</span><span id="userName" class="user-name"></span><button id="logout" class="logout" type="button">Sign out</button></div></div></header>
+      <section class="hero"><div><span class="eyebrow">SYSTEM STATUS</span><h2 id="statusTitle">Connecting to Greybox Sentinel…</h2><p id="statusDetail" class="subtitle">Checking dashboard and bot services.</p></div><span id="statusPill" class="status-pill">CHECKING</span></section>
+      <section class="stats overview-stats">
+        <article class="stat"><div class="stat-label">Open suggestions</div><div id="suggestionCount" class="stat-value">—</div><a class="overview-link" href="/suggestions">Review queue →</a></article>
+        <article class="stat"><div class="stat-label">Active giveaways</div><div id="giveawayCount" class="stat-value">—</div><a class="overview-link" href="/community">Manage community →</a></article>
+        <article class="stat"><div class="stat-label">Scheduled events</div><div id="eventCount" class="stat-value">—</div><a class="overview-link" href="/community">View events →</a></article>
+        <article class="stat"><div class="stat-label">Pending applications</div><div id="applicationCount" class="stat-value">—</div><a class="overview-link" href="/community">Review applications →</a></article>
+      </section>
+      <section class="overview-grid">
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">OPERATIONS</p><h2>Control areas</h2></div></div><div class="control-list">
+          <a class="control-link" href="/moderation"><span class="control-icon">01</span><span><strong>Moderation</strong><small>Warnings, bans, timeouts, and audit history</small></span><span class="arrow">→</span></a>
+          <a class="control-link" href="/members"><span class="control-icon">02</span><span><strong>Members</strong><small>Member records, roles, XP, and profiles</small></span><span class="arrow">→</span></a>
+          <a class="control-link" href="/music"><span class="control-icon">03</span><span><strong>Music</strong><small>Live session and queue controls</small></span><span class="arrow">→</span></a>
+          <a class="control-link" href="/settings"><span class="control-icon">04</span><span><strong>Settings</strong><small>Channels, roles, protections, and feature controls</small></span><span class="arrow">→</span></a>
+        </div></article>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">RUNTIME</p><h2>Feature state</h2></div><a class="overview-link" href="/settings">Configure →</a></div><div id="featureState" class="feature-state"><p class="muted">Reading Greybox Sentinel settings…</p></div></article>
+      </section>
+      <footer class="overview-footer"><span>GREYBOX STUDIOS</span><span>GREYBOX SENTINEL · GREYBOX NEXUS</span></footer>
+    </main>
+  </div>
+  <script>
+    async function request(path){const response=await fetch(path,{credentials:"same-origin",cache:"no-store"});if(response.status===401)throw new Error("Sign in required.");const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Could not load dashboard data.");return data}
+    const setText=(id,value)=>{document.getElementById(id).textContent=String(value)};
+    const enabledFeatures=[ ["Tickets","ticketsEnabled"],["Suggestions","suggestionsEnabled"],["Music","musicEnabled"],["Dynamic voice","dynamicVoiceEnabled"],["Automatic Pokémon rounds","pokemonScheduleEnabled"] ];
+    async function load(){try{const [user,settings,suggestions,community]=await Promise.all([request("/api/me"),request("/api/settings"),request("/api/suggestions"),request("/api/community").catch(()=>null)]);document.getElementById("app").classList.remove("hidden");document.getElementById("userName").textContent=user.username;setText("userAvatar",(user.username||"G").trim().charAt(0).toUpperCase());setText("suggestionCount",suggestions.filter(item=>item.status==="OPEN").length);setText("giveawayCount",community?.giveaways.length??"—");setText("eventCount",community?.events.length??"—");setText("applicationCount",community?.applications.length??"—");setText("statusTitle","Greybox Sentinel is online");setText("statusDetail","Nexus is connected and the configured Greybox workspace is responding.");const pill=document.getElementById("statusPill");pill.textContent="OPERATIONAL";pill.classList.add("status-online");const list=document.getElementById("featureState");list.replaceChildren();for(const [label,key] of enabledFeatures){const row=document.createElement("div");row.className="feature-row";const name=document.createElement("span");name.textContent=label;const state=document.createElement("span");const enabled=Boolean(settings.features[key]);state.className=`feature-indicator ${enabled?"is-on":"is-off"}`;state.textContent=enabled?"ACTIVE":"OFF";row.append(name,state);list.append(row)}}catch(error){if(error.message==="Sign in required."){document.getElementById("login").classList.remove("hidden");return}setText("statusTitle","Some systems need attention");setText("statusDetail",error.message);const pill=document.getElementById("statusPill");pill.textContent="CHECK REQUIRED";pill.classList.add("status-attention");document.getElementById("app").classList.remove("hidden")}}
+    document.getElementById("logout").addEventListener("click",async()=>{await fetch("/auth/logout",{method:"POST",credentials:"same-origin"}).catch(()=>{});location.reload()});load();
+  </script>
+  <script type="module" src="/dashboard-app.js?v=greybox-logo-5"></script>
+</body>
+</html>

@@ -57,7 +57,7 @@ export async function execute(
                 : `set to **${seconds} second${seconds === 1 ? "" : "s"}**`;
 
         const embed = new EmbedBuilder()
-            .setColor(0x8b5cf6)
+            .setColor(0x858b96)
             .setTitle("🕐 SLOWMODE UPDATED")
             .setDescription(
                 `Slowmode in <#${interaction.channel.id}> has been **${status}**.`
@@ -68,7 +68,7 @@ export async function execute(
                 inline: true,
             })
             .setFooter({
-                text: "VoidZer0 • Moderation",
+                text: "Greybox Sentinel • Moderation",
             })
             .setTimestamp();
 
@@ -88,7 +88,7 @@ export async function execute(
                 }`,
                 `**Moderator:** <@${interaction.user.id}>`,
             ].join("\n"),
-            0x8b5cf6
+            0x858b96
         );
     } catch (error) {
         console.error(`❌ Failed to update slowmode: ${safeErrorMessage(error)}`);

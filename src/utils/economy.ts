@@ -63,14 +63,14 @@ export async function purchaseRole(guild: Guild, member: GuildMember, itemName: 
   if (!item) throw new Error("I couldn't find that shop item. Use /shop to see what is available.");
   const role = guild.roles.cache.get(item.roleId);
   const botMember = await getBotMember(guild);
-  if (!role || !isSafeAssignableRole(role, botMember)) throw new Error("That reward role is unavailable or unsafe for VoidBot to assign. Ask staff to fix the shop item.");
+  if (!role || !isSafeAssignableRole(role, botMember)) throw new Error("That reward role is unavailable or unsafe for Greybox Sentinel to assign. Ask staff to fix the shop item.");
   if (member.roles.cache.has(role.id)) throw new Error("You already have that role.");
   const debit = await db.runtime().execute(db.raw.sql`
     UPDATE "public"."VoidWallet"
     SET "balance" = "balance" - ${item.price}, "updatedAt" = NOW()
     WHERE "guildId" = ${guild.id} AND "userId" = ${member.id} AND "balance" >= ${item.price}
   `.affectedCount().build());
-  if (!debit.affectedRows) throw new Error("You don't have enough Void currency for that item.");
+  if (!debit.affectedRows) throw new Error("You don't have enough Greybox Credits for that item.");
   try {
     await member.roles.add(role, `Purchased shop role: ${item.name}`);
   } catch (error) {

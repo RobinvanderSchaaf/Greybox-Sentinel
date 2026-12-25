@@ -1,7 +1,7 @@
 import { ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js";
 import { claimCurrency, getOrCreateWallet } from "../utils/economy.js";
 
-export const data = new SlashCommandBuilder().setName("work").setDescription("Do a job for a random Void currency reward (one hour cooldown).");
+export const data = new SlashCommandBuilder().setName("work").setDescription("Do a job for a random Greybox Credits reward (one hour cooldown).");
 
 export async function execute(interaction: ChatInputCommandInteraction): Promise<void> {
   if (!interaction.guild) {
@@ -11,7 +11,7 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
   const amount = Math.floor(Math.random() * 41) + 20;
   const claimed = await claimCurrency(interaction.guild.id, interaction.user.id, "WORK", amount);
   if (claimed) {
-    await interaction.reply({ content: `🛠️ Shift complete — you earned **${amount} Void**.` });
+    await interaction.reply({ content: `🛠️ Shift complete — you earned **${amount} Greybox Credits**.` });
     return;
   }
   const wallet = await getOrCreateWallet(interaction.guild.id, interaction.user.id);

@@ -47,11 +47,11 @@ export async function execute(
     });
 
     const embed = new EmbedBuilder()
-        .setColor(0x8b5cf6)
+        .setColor(0x858b96)
         .setTitle(`🖼️ ${user.username}'s Avatar`)
         .setImage(avatarUrl)
         .setFooter({
-            text: "VoidZer0 • Avatar",
+            text: "Greybox Sentinel • Avatar",
         })
         .setTimestamp();
 

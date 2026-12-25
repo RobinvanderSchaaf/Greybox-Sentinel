@@ -21,7 +21,7 @@ const categories: {
         items: [
             { name: "/help", description: "Show commands and server systems", status: "live" },
             { name: "/roles", description: "Choose your server roles", status: "live" },
-            { name: "/profile", description: "View your VoidZer0 profile", status: "live" },
+            { name: "/profile", description: "View your Greybox Sentinel profile", status: "live" },
             { name: "/userinfo", description: "View information about a member", status: "live" },
             { name: "/serverinfo", description: "View server information", status: "live" },
             { name: "/avatar", description: "View a member's avatar", status: "live" },
@@ -73,8 +73,8 @@ const categories: {
         name: "Economy",
         emoji: "◈",
         items: [
-            { name: "/balance, /daily, /work, /give", description: "Check, earn, and transfer Void currency", status: "live" },
-            { name: "/shop and /buy", description: "Browse role rewards and purchase them with Void currency", status: "live" },
+            { name: "/balance, /daily, /work, /give", description: "Check, earn, and transfer Greybox Credits", status: "live" },
+            { name: "/shop and /buy", description: "Browse role rewards and purchase them with Greybox Credits", status: "live" },
         ],
     },
     {
@@ -97,7 +97,7 @@ const categories: {
             { name: "Ticket controls", description: "Claim, add participants, decide appeals, reopen, and close", status: "live" },
             { name: "Dynamic Voice", description: "Join to create a temporary room, then manage it with buttons", status: "live" },
             { name: "/suggest", description: "Submit and vote on community ideas", status: "live" },
-            { name: "Suggestions dashboard", description: "Review suggestions and update their status (Zerocore staff and above)", status: "live" },
+            { name: "Suggestions dashboard", description: "Review suggestions and update their status (Greybox Core staff and above)", status: "live" },
             { name: "/apply", description: "Submit an application for private staff review", status: "live" },
         ],
     },
@@ -109,10 +109,10 @@ export const data = new SlashCommandBuilder()
 
 export async function execute(interaction: ChatInputCommandInteraction) {
     const embed = new EmbedBuilder()
-        .setColor(0x8b5cf6)
-        .setTitle("🟣 VOIDBOT")
+        .setColor(0x858b96)
+        .setTitle("🟣 GREYBOX SENTINEL")
         .setDescription(
-            "Your interface to the Void.\n\n" +
+            "A calm, clear control point for your community.\n\n" +
             "🟢 Live features are ready to use. 🔜 Planned features are not available yet. " +
             "Some live features are panels or channels rather than slash commands.",
         );
@@ -129,6 +129,6 @@ export async function execute(interaction: ChatInputCommandInteraction) {
         });
     }
 
-    embed.setFooter({ text: "🟢 Live • 🔜 Coming soon • VoidZer0" }).setTimestamp();
+    embed.setFooter({ text: "🟢 Live • 🔜 Coming soon • Greybox Sentinel" }).setTimestamp();
     await interaction.reply({ embeds: [embed], ephemeral: true });
 }

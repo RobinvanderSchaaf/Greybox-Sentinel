@@ -117,8 +117,8 @@ function createTriviaEmbed(game: TriviaGame): EmbedBuilder {
     ? `${game.question.q}\n\n**Answer:** ${game.question.a[game.question.correct]}\n\n✅ **${game.correctAnswers}** correct · 👥 **${game.totalAnswers}** answered`
     : `${game.question.q}\n\n✅ **${game.correctAnswers}** correct · 👥 **${game.totalAnswers}** answered\n⏳ Closes <t:${Math.floor(game.expiresAt / 1000)}:R>`;
   return new EmbedBuilder()
-    .setColor(game.closed ? 0x64748b : 0x8b5cf6)
-    .setTitle(game.closed ? "🧠 Trivia round finished" : "🧠 VoidBot Trivia")
+    .setColor(game.closed ? 0x64748b : 0x858b96)
+    .setTitle(game.closed ? "🧠 Trivia round finished" : "🧠 Greybox Sentinel Trivia")
     .setDescription(description)
     .setFooter({ text: game.closed ? "Correct answers earn one Trivia Point." : "Choose one answer · one attempt per round · correct answers earn one point." });
 }

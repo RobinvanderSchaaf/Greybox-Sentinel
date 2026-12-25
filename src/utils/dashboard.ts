@@ -13,7 +13,6 @@ import { handleSettingsApi } from "./dashboard-settings.js";
 import { handleCommunityApi } from "./dashboard-community.js";
 import { handleAuditApi, writeDashboardAudit } from "./dashboard-audit.js";
 import { controlMusicSession, getMusicSessionSnapshot } from "./music.js";
-import { getOrCreateGuildConfig } from "./guild-config.js";
 
 type DashboardUser = { id: string; username: string; avatar: string | null; expires: number };
 const SESSION_COOKIE = "voidbot_dashboard";
@@ -86,8 +85,6 @@ async function hasStaffAccess(client: Client, userId: string, guildId: string): 
   const member = await guild.members.fetch(userId).catch(() => null);
   if (!member) return false;
   if (member.id === guild.ownerId) return true;
-  const config = await getOrCreateGuildConfig(guildId);
-  if (config.dashboardStaffRoleIds.length) return config.dashboardStaffRoleIds.some((roleId) => member.roles.cache.has(roleId));
   return member.permissions.has("ManageGuild") || member.permissions.has("Administrator");
 }
 
@@ -183,13 +180,6 @@ export function startDashboard(client: Client): void {
         return;
       }
 
-      if (method === "GET" && url.pathname === "/branding.js") {
-        const script = await readFile(resolve(__dirname, "../../dashboard/branding.js"));
-        response.writeHead(200, { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff" });
-        response.end(script);
-        return;
-      }
-
       if (method === "GET" && url.pathname === "/settings-save.js") {
         const script = await readFile(resolve(__dirname, "../../dashboard/settings-save.js"));
         response.writeHead(200, { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff" });
@@ -204,6 +194,13 @@ export function startDashboard(client: Client): void {
         return;
       }
 
+      if (method === "GET" && url.pathname === "/greybox-logo.png") {
+        const logo = await readFile(resolve(__dirname, "../../dashboard/greybox-logo.png"));
+        response.writeHead(200, { "Content-Type": "image/png", "Cache-Control": "public, max-age=86400", "X-Content-Type-Options": "nosniff" });
+        response.end(logo);
+        return;
+      }
+
       if (method === "GET" && url.pathname === "/music-app.css") {
         const stylesheet = await readFile(resolve(__dirname, "../../dashboard/music-app.css"));
         response.writeHead(200, { "Content-Type": "text/css; charset=utf-8", "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff" });
@@ -211,8 +208,8 @@ export function startDashboard(client: Client): void {
         return;
       }
 
-      if (method === "GET" && (["/", "/setup", "/suggestions", "/moderation", "/members", "/settings", "/community", "/audit", "/music"].includes(url.pathname) || /^\/members\/\d{17,20}$/.test(url.pathname))) {
-        const page = url.pathname === "/" || url.pathname === "/setup" ? "setup.html" : url.pathname === "/suggestions" ? "index.html" : url.pathname === "/moderation" ? "moderation.html" : url.pathname === "/members" ? "members.html" : url.pathname === "/settings" ? "settings.html" : url.pathname === "/community" ? "community.html" : url.pathname === "/audit" ? "audit.html" : url.pathname === "/music" ? "music.html" : /^\/members\/\d{17,20}$/.test(url.pathname) ? "member-profile.html" : "index.html";
+      if (method === "GET" && (["/", "/suggestions", "/moderation", "/members", "/settings", "/community", "/audit", "/music"].includes(url.pathname) || /^\/members\/\d{17,20}$/.test(url.pathname))) {
+        const page = url.pathname === "/" ? "overview.html" : url.pathname === "/suggestions" ? "index.html" : url.pathname === "/moderation" ? "moderation.html" : url.pathname === "/members" ? "members.html" : url.pathname === "/settings" ? "settings.html" : url.pathname === "/community" ? "community.html" : url.pathname === "/audit" ? "audit.html" : url.pathname === "/music" ? "music.html" : /^\/members\/\d{17,20}$/.test(url.pathname) ? "member-profile.html" : "index.html";
         const html = await readFile(resolve(__dirname, `../../dashboard/${page}`));
         response.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache", "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self' https://discord.com" });
         response.end(html);
@@ -224,22 +221,6 @@ export function startDashboard(client: Client): void {
         if (!user) return;
         if (method === "GET" && url.pathname === "/api/me") {
           sendJson(response, 200, { id: user.id, username: user.username, avatar: user.avatar });
-          return;
-        }
-        if (method === "GET" && url.pathname === "/api/branding") {
-          const config = await getOrCreateGuildConfig(guildId);
-          sendJson(response, 200, {
-            botName: config.dashboardBotName,
-            communityName: config.dashboardCommunityName,
-            currencyName: config.dashboardCurrencyName,
-            theme: config.dashboardTheme,
-            accentColor: config.dashboardAccentColor,
-            backgroundColor: config.dashboardBackgroundColor,
-            panelColor: config.dashboardPanelColor,
-            textColor: config.dashboardTextColor,
-            logoUrl: config.dashboardLogoUrl,
-            backgroundImageUrl: config.dashboardBackgroundImageUrl,
-          });
           return;
         }
         if (method === "GET" && url.pathname === "/api/music") {
@@ -393,6 +374,6 @@ export function startDashboard(client: Client): void {
     }
   });
 
-  server.listen(port, host, () => console.log(`🖥️ Community Bot dashboard listening at ${baseUrl} (${host}:${port})`));
+  server.listen(port, host, () => console.log(`🖥️ Greybox Nexus dashboard listening at ${baseUrl} (${host}:${port})`));
   server.on("error", (error) => console.error("❌ Dashboard server failed:", error.message));
 }

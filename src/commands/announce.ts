@@ -90,19 +90,19 @@ export async function execute(
     if (!channel.isSendable()) {
         await interaction.reply({
             content:
-                "❌ VoidBot cannot send messages in the announcement channel.",
+                "❌ Greybox Sentinel cannot send messages in the announcement channel.",
             ephemeral: true,
         });
         return;
     }
 
     const announcementEmbed = new EmbedBuilder()
-        .setColor(0x8b5cf6)
+        .setColor(0x858b96)
         .setTitle(`📢 ${title}`)
         .setDescription(message)
         .setTimestamp()
         .setFooter({
-            text: `VoidZer0 • Announcement • ${interaction.user.tag}`,
+            text: `Greybox Sentinel • Announcement • ${interaction.user.tag}`,
         });
 
     let content: string | undefined;
@@ -133,7 +133,7 @@ export async function execute(
                 `**Ping:** ${ping}`,
                 `**Author:** <@${interaction.user.id}>`,
             ].join("\n"),
-            0x8b5cf6
+            0x858b96
         );
 
         await interaction.reply({

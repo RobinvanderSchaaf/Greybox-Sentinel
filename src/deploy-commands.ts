@@ -64,66 +64,34 @@ const guildId = requireSnowflakeEnv("GUILD_ID");
 
 const rest = new REST({ version: "10" }).setToken(token);
 
+const commandData = [
+    setupData, rolesData, warnData, warningsData, clearwarnsData, timeoutData,
+    untimeoutData, kickData, banData, unbanData, purgeData, helpData, profileData,
+    userinfoData, serverinfoData, avatarData, gifData, pollData, slowmodeData,
+    lockData, unlockData, nickData, softbanData, configData, announceData,
+    syncmembersData, voicepanelData, suggestData, rankData, leaderboardData,
+    eightBallData, afkData, coinflipData, rollData, chooseData, eventData,
+    giveawayData, endGiveawayData, giveawaysData, xpAdminData, triviaData,
+    pokemonData, promptData, applyData, balanceData, dailyData, workData,
+    giveData, shopData, buyData, musicData,
+];
+
+type CommandJson = ReturnType<typeof setupData.toJSON>;
+function withSentinelDescription(command: CommandJson): CommandJson {
+    const prefix = "Greybox Sentinel | ";
+    const description = command.description ?? "";
+    if (description.startsWith(prefix)) return command;
+    return { ...command, description: `${prefix}${description}`.slice(0, 100) };
+}
+
 async function deploy() {
     try {
-        console.log("🟣 Registering VoidZer0 commands...");
+        console.log("🟣 Registering Greybox Sentinel commands...");
 
         await rest.put(
             Routes.applicationGuildCommands(clientId!, guildId!),
             {
-                body: [
-                    setupData.toJSON(),
-                    rolesData.toJSON(),
-                    warnData.toJSON(),
-                    warningsData.toJSON(),
-                    clearwarnsData.toJSON(),
-                    timeoutData.toJSON(),
-                    untimeoutData.toJSON(),
-                    kickData.toJSON(),
-                    banData.toJSON(),
-                    unbanData.toJSON(),
-                    purgeData.toJSON(),
-                    helpData.toJSON(),
-                    profileData.toJSON(),
-                    userinfoData.toJSON(),
-                    serverinfoData.toJSON(),
-                    avatarData.toJSON(),
-                    gifData.toJSON(),
-                    pollData.toJSON(),
-                    slowmodeData.toJSON(),
-                    lockData.toJSON(),
-                    unlockData.toJSON(),
-                    nickData.toJSON(),
-                    softbanData.toJSON(),
-                    configData.toJSON(),
-                    announceData.toJSON(),
-                    syncmembersData.toJSON(),
-                    voicepanelData.toJSON(),
-                    suggestData.toJSON(),
-                    rankData.toJSON(),
-                    leaderboardData.toJSON(),
-                    eightBallData.toJSON(),
-                    afkData.toJSON(),
-                    coinflipData.toJSON(),
-                    rollData.toJSON(),
-                    chooseData.toJSON(),
-                    eventData.toJSON(),
-                    giveawayData.toJSON(),
-                    endGiveawayData.toJSON(),
-                    giveawaysData.toJSON(),
-                    xpAdminData.toJSON(),
-                    triviaData.toJSON(),
-                    pokemonData.toJSON(),
-                    promptData.toJSON(),
-                    applyData.toJSON(),
-                    balanceData.toJSON(),
-                    dailyData.toJSON(),
-                    workData.toJSON(),
-                    giveData.toJSON(),
-                    shopData.toJSON(),
-                    buyData.toJSON(),
-                    musicData.toJSON(),
-                ],
+                body: commandData.map((command) => withSentinelDescription(command.toJSON())),
             }
         );
 

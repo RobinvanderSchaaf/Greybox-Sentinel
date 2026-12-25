@@ -40,7 +40,7 @@ export async function execute(
         : "Not a member";
 
     const embed = new EmbedBuilder()
-        .setColor(0x8b5cf6)
+        .setColor(0x858b96)
         .setAuthor({
             name: user.tag,
             iconURL: user.displayAvatarURL(),
@@ -71,7 +71,7 @@ export async function execute(
                 inline: false,
             },
             {
-                name: "📥 Joined VoidZer0",
+                name: "📥 Joined Greybox Sentinel",
                 value: member?.joinedTimestamp
                     ? `<t:${Math.floor(
                         member.joinedTimestamp / 1000
@@ -86,7 +86,7 @@ export async function execute(
             }
         )
         .setFooter({
-            text: "VoidZer0 • User Information",
+            text: "Greybox Sentinel • User Information",
         })
         .setTimestamp();
 

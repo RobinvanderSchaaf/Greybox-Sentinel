@@ -56,7 +56,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
 
   if (!botMember?.permissions.has(PermissionFlagsBits.ManageRoles)) {
     await interaction.reply({
-      content: "❌ VoidBot needs Manage Roles permission.",
+      content: "❌ Greybox Sentinel needs Manage Roles permission.",
       ephemeral: true,
     });
     return;
@@ -64,7 +64,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
 
   if (botMember.roles.highest.comparePositionTo(unverifiedRole) <= 0) {
     await interaction.reply({
-      content: "❌ ZEROCORE must be positioned above UNVERIFIED.",
+      content: "❌ GREYBOX CORE must be positioned above UNVERIFIED.",
       ephemeral: true,
     });
     return;
@@ -120,7 +120,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
 
     await interaction.editReply({
       content: [
-        "🔄 **VOIDBOT MEMBER RESYNC COMPLETED**",
+        "🔄 **GREYBOX SENTINEL MEMBER RESYNC COMPLETED**",
         "",
         `👥 Members checked: **${members.size}**`,
         `🟢 Already RESIDENT: **${alreadyResident}**`,

@@ -7,7 +7,7 @@ const answers = [
 
 export const data = new SlashCommandBuilder()
   .setName("8ball")
-  .setDescription("Ask VoidBot a question and get a random answer.")
+  .setDescription("Ask Greybox Sentinel a question and get a random answer.")
   .addStringOption((option) => option.setName("question").setDescription("What do you want to ask?").setRequired(true).setMaxLength(300));
 
 export async function execute(interaction: ChatInputCommandInteraction): Promise<void> {

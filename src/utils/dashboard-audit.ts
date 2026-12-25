@@ -50,7 +50,7 @@ export async function handleAuditApi(request: IncomingMessage, response: ServerR
     })));
   } catch (error) {
     console.error("Dashboard audit log load failed:", error instanceof Error ? error.message : "Unknown error");
-    json(response, 503, { error: "Could not load audit history. Apply the dashboard audit database migration and restart VoidBot." });
+    json(response, 503, { error: "Could not load audit history. Apply the dashboard audit database migration and restart Greybox Sentinel." });
   }
   return true;
 }

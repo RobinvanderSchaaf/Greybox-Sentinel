@@ -5,13 +5,13 @@ import { getBotMember, isSafeAssignableRole } from "../utils/security.js";
 
 export const data = new SlashCommandBuilder()
   .setName("shop")
-  .setDescription("Browse the Void shop or manage role rewards.")
+  .setDescription("Browse the Greybox Credits shop or manage role rewards.")
   .addSubcommand((subcommand) => subcommand.setName("list").setDescription("Browse available role rewards."))
   .addSubcommand((subcommand) => subcommand
     .setName("add")
     .setDescription("Add a role reward to the shop (Manage Server required).")
     .addStringOption((option) => option.setName("name").setDescription("Short item name used with /buy.").setRequired(true).setMinLength(2).setMaxLength(40))
-    .addIntegerOption((option) => option.setName("price").setDescription("Price in Void currency.").setRequired(true).setMinValue(1).setMaxValue(1000000))
+    .addIntegerOption((option) => option.setName("price").setDescription("Price in Greybox Credits.").setRequired(true).setMinValue(1).setMaxValue(1000000))
     .addRoleOption((option) => option.setName("role").setDescription("The role granted on purchase.").setRequired(true))
     .addStringOption((option) => option.setName("description").setDescription("What the member gets.").setRequired(true).setMaxLength(100)))
   .addSubcommand((subcommand) => subcommand
@@ -29,9 +29,9 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
   if (subcommand === "list") {
     const items = await db.orm.public.ShopItem.where({ guildId: guild.id, enabled: true }).all();
     const validItems = items.filter((item) => guild.roles.cache.has(item.roleId));
-    const embed = new EmbedBuilder().setColor(0x8b5cf6).setTitle("◈ Void Shop");
+    const embed = new EmbedBuilder().setColor(0x858b96).setTitle("◈ Greybox Credits");
     if (!validItems.length) embed.setDescription("The shop is empty right now.");
-    else embed.setDescription(validItems.slice(0, 20).map((item) => `**${item.name}** — ${item.price.toLocaleString()} Void\n${item.description}`).join("\n\n"));
+    else embed.setDescription(validItems.slice(0, 20).map((item) => `**${item.name}** — ${item.price.toLocaleString()} Greybox Credits\n${item.description}`).join("\n\n"));
     embed.setFooter({ text: "Use /buy item:<name> to purchase a role reward." });
     await interaction.reply({ embeds: [embed] });
     return;
@@ -64,11 +64,11 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
   }
   const botMember = await getBotMember(guild);
   if (!isSafeAssignableRole(role, botMember)) {
-    await interaction.reply({ content: "VoidBot cannot safely grant that role. Move the bot above it and ensure it has no sensitive permissions.", ephemeral: true });
+    await interaction.reply({ content: "Greybox Sentinel cannot safely grant that role. Move the bot above it and ensure it has no sensitive permissions.", ephemeral: true });
     return;
   }
   const price = interaction.options.getInteger("price", true);
   const description = interaction.options.getString("description", true).trim();
   await db.orm.public.ShopItem.create({ id: crypto.randomUUID(), guildId: guild.id, name, price, roleId: role.id, description });
-  await interaction.reply({ content: `Added **${name}** to the Void shop for **${price.toLocaleString()} Void**.`, ephemeral: true });
+  await interaction.reply({ content: `Added **${name}** to the Greybox Credits shop for **${price.toLocaleString()} Greybox Credits**.`, ephemeral: true });
 }

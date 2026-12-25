@@ -173,7 +173,7 @@ function createPollEmbed(pollId: string): EmbedBuilder {
 
     if (!poll) {
         return new EmbedBuilder()
-            .setColor(0xef4444)
+            .setColor(0xc85f6b)
             .setTitle("❌ Poll unavailable")
             .setDescription("This poll is no longer available.");
     }
@@ -200,14 +200,14 @@ function createPollEmbed(pollId: string): EmbedBuilder {
         .join("\n");
 
     return new EmbedBuilder()
-        .setColor(0x8b5cf6)
-        .setTitle("📊 VOID POLL")
+        .setColor(0x858b96)
+        .setTitle("📊 GREYBOX POLL")
         .setDescription(
             `**${poll.question}**\n\n${description}\n\n` +
             `🗳️ **${totalVotes}** total vote${totalVotes === 1 ? "" : "s"}${poll.endsAt ? `\n${poll.closed ? "🔒 Poll closed" : `⏳ Closes <t:${Math.floor(poll.endsAt / 1000)}:R>`}` : ""}`
         )
         .setFooter({
-            text: poll.closed ? "VoidZer0 • Poll closed; results are final" : "VoidZer0 • Click a button to vote",
+            text: poll.closed ? "Greybox Sentinel • Poll closed; results are final" : "Greybox Sentinel • Click a button to vote",
         })
         .setTimestamp();
 }

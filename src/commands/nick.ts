@@ -91,7 +91,7 @@ export async function execute(
             : `Nickname removed from **${oldNickname}**.`;
 
         const embed = new EmbedBuilder()
-            .setColor(0x8b5cf6)
+            .setColor(0x858b96)
             .setTitle("✏️ NICKNAME UPDATED")
             .setDescription(actionText)
             .addFields(
@@ -107,7 +107,7 @@ export async function execute(
                 }
             )
             .setFooter({
-                text: "VoidZer0 • Moderation",
+                text: "Greybox Sentinel • Moderation",
             })
             .setTimestamp();
 
@@ -125,7 +125,7 @@ export async function execute(
                 `**Previous:** ${oldNickname}`,
                 `**New:** ${newNickname ?? "Removed"}`,
             ].join("\n"),
-            0x8b5cf6
+            0x858b96
         );
     } catch (error) {
         console.error(`❌ Failed to change nickname: ${safeErrorMessage(error)}`);

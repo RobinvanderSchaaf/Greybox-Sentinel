@@ -41,7 +41,7 @@ export async function handleApplicationSubmit(interaction: ModalSubmitInteractio
   }
   const id = crypto.randomUUID();
   const embed = new EmbedBuilder()
-    .setColor(0x8b5cf6)
+    .setColor(0x858b96)
     .setTitle("📝 New staff application")
     .setDescription(`**Applicant:** <@${interaction.user.id}> (\`${interaction.user.id}\`)`)
     .addFields(
@@ -83,14 +83,14 @@ export async function handleApplicationReview(interaction: ButtonInteraction): P
   await db.orm.public.StaffApplication.where({ id }).update({ status, reviewedBy: interaction.user.id, updatedAt: toDatabaseDateTime(new Date()) });
   await writeDashboardAudit(interaction.guild.id, interaction.user.id, `Staff application ${status.toLowerCase()}`, application.applicantId, `Application ${id} reviewed.`);
   const embed = EmbedBuilder.from(interaction.message.embeds[0] ?? new EmbedBuilder())
-    .setColor(decision === "accept" ? 0x22c55e : 0xef4444)
+    .setColor(decision === "accept" ? 0x4f9d79 : 0xc85f6b)
     .addFields({ name: "Decision", value: `**${status}** by <@${interaction.user.id}>` })
     .setTimestamp();
   await interaction.message.edit({ embeds: [embed], components: [] });
   await interaction.reply({ content: `Application ${status.toLowerCase()}.`, ephemeral: true });
-  await sendModLog(interaction.guild, "📝 STAFF APPLICATION REVIEWED", [`**Applicant:** <@${application.applicantId}>`, `**Decision:** ${status}`, `**Reviewer:** <@${interaction.user.id}>`].join("\n"), decision === "accept" ? 0x22c55e : 0xef4444);
+  await sendModLog(interaction.guild, "📝 STAFF APPLICATION REVIEWED", [`**Applicant:** <@${application.applicantId}>`, `**Decision:** ${status}`, `**Reviewer:** <@${interaction.user.id}>`].join("\n"), decision === "accept" ? 0x4f9d79 : 0xc85f6b);
   const applicant = await interaction.guild.members.fetch(application.applicantId).catch(() => null);
-  await applicant?.send({ content: `Your VoidZer0 staff application has been **${status.toLowerCase()}**.` }).catch(() => undefined);
+  await applicant?.send({ content: `Your Greybox Sentinel staff application has been **${status.toLowerCase()}**.` }).catch(() => undefined);
 }
 
 export async function reviewApplicationFromDashboard(client: Client, guildId: string, applicationId: string, reviewerId: string, decision: "accept" | "decline"): Promise<void> {
@@ -106,11 +106,11 @@ export async function reviewApplicationFromDashboard(client: Client, guildId: st
   if (channel?.isTextBased() && "messages" in channel) {
     const message = await channel.messages.fetch(application.messageId).catch(() => null);
     if (message) {
-      const embed = EmbedBuilder.from(message.embeds[0] ?? new EmbedBuilder()).setColor(decision === "accept" ? 0x22c55e : 0xef4444).addFields({ name: "Decision", value: `**${status}** by <@${reviewerId}>` }).setTimestamp();
+      const embed = EmbedBuilder.from(message.embeds[0] ?? new EmbedBuilder()).setColor(decision === "accept" ? 0x4f9d79 : 0xc85f6b).addFields({ name: "Decision", value: `**${status}** by <@${reviewerId}>` }).setTimestamp();
       await message.edit({ embeds: [embed], components: [] }).catch(() => undefined);
     }
   }
-  await sendModLog(guild, "📝 STAFF APPLICATION REVIEWED", [`**Applicant:** <@${application.applicantId}>`, `**Decision:** ${status}`, `**Reviewer:** <@${reviewerId}>`].join("\n"), decision === "accept" ? 0x22c55e : 0xef4444);
+  await sendModLog(guild, "📝 STAFF APPLICATION REVIEWED", [`**Applicant:** <@${application.applicantId}>`, `**Decision:** ${status}`, `**Reviewer:** <@${reviewerId}>`].join("\n"), decision === "accept" ? 0x4f9d79 : 0xc85f6b);
   const applicant = await guild.members.fetch(application.applicantId).catch(() => null);
-  await applicant?.send({ content: `Your VoidZer0 staff application was **${status.toLowerCase()}**.` }).catch(() => undefined);
+  await applicant?.send({ content: `Your Greybox Sentinel staff application was **${status.toLowerCase()}**.` }).catch(() => undefined);
 }

@@ -73,7 +73,7 @@ export async function execute(
         }
 
         const embed = new EmbedBuilder()
-            .setColor(0xef4444)
+            .setColor(0xc85f6b)
             .setTitle("🔒 CHANNEL LOCKED")
             .setDescription(
                 `<#${channel.id}> has been locked.\n\n` +
@@ -85,7 +85,7 @@ export async function execute(
                 inline: true,
             })
             .setFooter({
-                text: "VoidZer0 • Moderation",
+                text: "Greybox Sentinel • Moderation",
             })
             .setTimestamp();
 
@@ -100,7 +100,7 @@ export async function execute(
                 `**Channel:** <#${channel.id}>`,
                 `**Moderator:** <@${interaction.user.id}>`,
             ].join("\n"),
-            0xef4444
+            0xc85f6b
         );
     } catch (error) {
         console.error(`❌ Failed to lock channel: ${safeErrorMessage(error)}`);

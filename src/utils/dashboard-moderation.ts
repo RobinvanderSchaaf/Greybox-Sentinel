@@ -159,7 +159,7 @@ async function overview(client: Client, guild: Guild, actor: DashboardUser): Pro
     : null;
 
   const modLogs = modLogMessages
-    ? [...modLogMessages.values()].filter((message) => message.embeds.some((embed) => embed.footer?.text === "VoidBot • Moderation Log")).map((message) => {
+    ? [...modLogMessages.values()].filter((message) => message.embeds.some((embed) => embed.footer?.text === "Greybox Sentinel • Moderation Log")).map((message) => {
       const embed = message.embeds[0];
       return {
         id: message.id,
@@ -178,9 +178,9 @@ async function overview(client: Client, guild: Guild, actor: DashboardUser): Pro
       : !modLogChannel.permissionsFor(actorMember)?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.ReadMessageHistory])
         ? "You need View Channel and Read Message History access to the configured mod-log channel."
             : !guild.members.me || !modLogChannel.permissionsFor(guild.members.me)?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.ReadMessageHistory])
-          ? "VoidBot needs View Channel and Read Message History access to the configured mod-log channel."
+          ? "Greybox Sentinel needs View Channel and Read Message History access to the configured mod-log channel."
           : modLogMessages === null
-            ? "VoidBot could not read recent messages from the configured mod-log channel. Check its channel permissions."
+            ? "Greybox Sentinel could not read recent messages from the configured mod-log channel. Check its channel permissions."
             : null;
 
   return {
@@ -232,17 +232,17 @@ async function performAction(client: Client, guild: Guild, actor: DashboardUser,
           await warningTarget.timeout(config.warnTimeoutMinutes * 60_000, `Automatic timeout after ${warnings.length} warnings.`);
           escalation = `Timed out for ${config.warnTimeoutMinutes} minutes after ${warnings.length} warnings.`;
         } else if (warnings.length >= config.warnBanThreshold) {
-          escalation = "Ban threshold reached, but VoidBot cannot ban this member.";
+          escalation = "Ban threshold reached, but Greybox Sentinel cannot ban this member.";
         } else if (warnings.length >= config.warnKickThreshold) {
-          escalation = "Kick threshold reached, but VoidBot cannot kick this member.";
+          escalation = "Kick threshold reached, but Greybox Sentinel cannot kick this member.";
         } else if (warnings.length >= config.warnLongTimeout || warnings.length >= config.warnTimeoutThreshold) {
-          escalation = "Timeout threshold reached, but VoidBot cannot timeout this member.";
+          escalation = "Timeout threshold reached, but Greybox Sentinel cannot timeout this member.";
         }
       } catch (error) {
         console.error("❌ Dashboard automatic warning escalation failed:", error instanceof Error ? error.message : "Unknown error");
         escalation = "Warning saved, but automatic escalation failed.";
       }
-      await sendModLog(guild, "⚠️ WARNING ISSUED", [`**Member:** ${warningTarget.user.tag}`, `**Moderator:** <@${actor.id}>`, `**Total warnings:** ${warnings.length}`, `**Reason:** ${reason}`, `**Escalation:** ${escalation}`].join("\n"), 0xf59e0b);
+      await sendModLog(guild, "⚠️ WARNING ISSUED", [`**Member:** ${warningTarget.user.tag}`, `**Moderator:** <@${actor.id}>`, `**Total warnings:** ${warnings.length}`, `**Reason:** ${reason}`, `**Escalation:** ${escalation}`].join("\n"), 0xc99a50);
       return { message: `Warning recorded for ${warningTarget.user.username}.`, warningCount: warnings.length, escalation };
     }
 
@@ -252,25 +252,25 @@ async function performAction(client: Client, guild: Guild, actor: DashboardUser,
     `.affectedCount().build();
     const { affectedRows } = await db.runtime().execute(deletePlan);
     const targetName = target?.user.username ?? client.users.cache.get(targetId)?.username ?? targetId;
-    await sendModLog(guild, "🧹 WARNINGS CLEARED", [`**Member:** ${targetName} (${targetId})`, `**Warnings removed:** ${affectedRows}`, `**Moderator:** <@${actor.id}>`, `**Reason:** ${reason}`].join("\n"), 0x22c55e);
+    await sendModLog(guild, "🧹 WARNINGS CLEARED", [`**Member:** ${targetName} (${targetId})`, `**Warnings removed:** ${affectedRows}`, `**Moderator:** <@${actor.id}>`, `**Reason:** ${reason}`].join("\n"), 0x4f9d79);
     return { message: `Cleared ${affectedRows} warning(s) from ${targetName}.` };
   }
 
   if (action === "unban") {
     await requireActionPermission(guild, actor.id, PermissionFlagsBits.BanMembers);
-    if (!botHas(guild, PermissionFlagsBits.BanMembers)) throw new ApiError(503, "VoidBot needs the Ban Members permission.");
+    if (!botHas(guild, PermissionFlagsBits.BanMembers)) throw new ApiError(503, "Greybox Sentinel needs the Ban Members permission.");
     const ban = await guild.bans.fetch(targetId).catch(() => null);
     if (!ban) throw new ApiError(404, "That user is not banned.");
     await guild.members.unban(targetId, reason);
-    await sendModLog(guild, "🔓 MEMBER UNBANNED", [`**Member:** ${ban.user.username} (${targetId})`, `**Moderator:** <@${actor.id}>`, `**Reason:** ${reason}`].join("\n"), 0x22c55e);
+    await sendModLog(guild, "🔓 MEMBER UNBANNED", [`**Member:** ${ban.user.username} (${targetId})`, `**Moderator:** <@${actor.id}>`, `**Reason:** ${reason}`].join("\n"), 0x4f9d79);
     return { message: `Unbanned ${ban.user.username}.` };
   }
 
   const actorPermission = action === "ban" ? PermissionFlagsBits.BanMembers : action === "kick" ? PermissionFlagsBits.KickMembers : PermissionFlagsBits.ModerateMembers;
   const actorMember = await requireActionPermission(guild, actor.id, actorPermission);
-  if (action === "ban" && !botHas(guild, PermissionFlagsBits.BanMembers)) throw new ApiError(503, "VoidBot needs the Ban Members permission.");
-  if (action === "kick" && !botHas(guild, PermissionFlagsBits.KickMembers)) throw new ApiError(503, "VoidBot needs the Kick Members permission.");
-  if ((action === "timeout" || action === "remove-timeout") && !botHas(guild, PermissionFlagsBits.ModerateMembers)) throw new ApiError(503, "VoidBot needs the Moderate Members permission.");
+  if (action === "ban" && !botHas(guild, PermissionFlagsBits.BanMembers)) throw new ApiError(503, "Greybox Sentinel needs the Ban Members permission.");
+  if (action === "kick" && !botHas(guild, PermissionFlagsBits.KickMembers)) throw new ApiError(503, "Greybox Sentinel needs the Kick Members permission.");
+  if ((action === "timeout" || action === "remove-timeout") && !botHas(guild, PermissionFlagsBits.ModerateMembers)) throw new ApiError(503, "Greybox Sentinel needs the Moderate Members permission.");
   if (targetId === actor.id || targetId === guild.ownerId) throw new ApiError(403, "You cannot take this action against yourself or the server owner.");
 
   const target = await guildMember(guild, targetId);
@@ -278,32 +278,32 @@ async function performAction(client: Client, guild: Guild, actor: DashboardUser,
   if (target && !canModerateMember(actorMember, target)) throw new ApiError(403, "You cannot moderate a member with an equal or higher role, or the server owner.");
 
   if (action === "ban") {
-    if (target && !target.bannable) throw new ApiError(403, "VoidBot cannot ban that member because of role hierarchy.");
+    if (target && !target.bannable) throw new ApiError(403, "Greybox Sentinel cannot ban that member because of role hierarchy.");
     await guild.members.ban(targetId, { reason });
-    await sendModLog(guild, "🔨 MEMBER BANNED", [`**User ID:** ${targetId}`, `**Moderator:** <@${actor.id}>`, `**Reason:** ${reason}`].join("\n"), 0x7f1d1d);
+    await sendModLog(guild, "🔨 MEMBER BANNED", [`**User ID:** ${targetId}`, `**Moderator:** <@${actor.id}>`, `**Reason:** ${reason}`].join("\n"), 0xa84e59);
     return { message: `Banned ${target?.user.username ?? targetId}.` };
   }
 
   if (action === "kick") {
-    if (!target?.kickable) throw new ApiError(403, "VoidBot cannot kick that member because of role hierarchy.");
+    if (!target?.kickable) throw new ApiError(403, "Greybox Sentinel cannot kick that member because of role hierarchy.");
     await target.kick(reason);
-    await sendModLog(guild, "👢 MEMBER KICKED", [`**Member:** ${target.user.tag}`, `**Moderator:** <@${actor.id}>`, `**Reason:** ${reason}`].join("\n"), 0xef4444);
+    await sendModLog(guild, "👢 MEMBER KICKED", [`**Member:** ${target.user.tag}`, `**Moderator:** <@${actor.id}>`, `**Reason:** ${reason}`].join("\n"), 0xc85f6b);
     return { message: `Kicked ${target.user.username}.` };
   }
 
   if (action === "timeout") {
     const minutes = Number(data.minutes);
     if (!Number.isInteger(minutes) || minutes < 1 || minutes > 40320) throw new ApiError(400, "Timeout length must be between 1 minute and 28 days.");
-    if (!target?.moderatable) throw new ApiError(403, "VoidBot cannot timeout that member because of role hierarchy.");
+    if (!target?.moderatable) throw new ApiError(403, "Greybox Sentinel cannot timeout that member because of role hierarchy.");
     await target.timeout(minutes * 60_000, reason);
-    await sendModLog(guild, "⏱️ MEMBER TIMED OUT", [`**Member:** ${target.user.tag}`, `**Duration:** ${minutes} minute(s)`, `**Moderator:** <@${actor.id}>`, `**Reason:** ${reason}`].join("\n"), 0xef4444);
+    await sendModLog(guild, "⏱️ MEMBER TIMED OUT", [`**Member:** ${target.user.tag}`, `**Duration:** ${minutes} minute(s)`, `**Moderator:** <@${actor.id}>`, `**Reason:** ${reason}`].join("\n"), 0xc85f6b);
     return { message: `Timed out ${target.user.username} for ${minutes} minute(s).` };
   }
 
   if (action === "remove-timeout") {
-    if (!target?.moderatable) throw new ApiError(403, "VoidBot cannot change that member because of role hierarchy.");
+    if (!target?.moderatable) throw new ApiError(403, "Greybox Sentinel cannot change that member because of role hierarchy.");
     await target.timeout(null, reason);
-    await sendModLog(guild, "🔓 TIMEOUT REMOVED", [`**Member:** ${target.user.tag}`, `**Moderator:** <@${actor.id}>`, `**Reason:** ${reason}`].join("\n"), 0x22c55e);
+    await sendModLog(guild, "🔓 TIMEOUT REMOVED", [`**Member:** ${target.user.tag}`, `**Moderator:** <@${actor.id}>`, `**Reason:** ${reason}`].join("\n"), 0x4f9d79);
     return { message: `Removed the timeout for ${target.user.username}.` };
   }
   throw new ApiError(400, "Unknown moderation action.");

@@ -1,7 +1,7 @@
 {
-  "name": "voidbot",
+  "name": "greybox-sentinel",
   "version": "1.0.0",
-  "description": "",
+  "description": "A security-focused Discord community sentinel with moderation, community, and dashboard tools.",
   "main": "index.js",
   "scripts": {
     "dev": "node --max-http-header-size=32768 --import tsx src/index.ts",

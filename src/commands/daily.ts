@@ -3,7 +3,7 @@ import { claimCurrency, getOrCreateWallet } from "../utils/economy.js";
 
 const DAILY_AMOUNT = 100;
 
-export const data = new SlashCommandBuilder().setName("daily").setDescription("Claim your daily Void currency reward.");
+export const data = new SlashCommandBuilder().setName("daily").setDescription("Claim your daily Greybox Credits reward.");
 
 export async function execute(interaction: ChatInputCommandInteraction): Promise<void> {
   if (!interaction.guild) {
@@ -12,7 +12,7 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
   }
   const claimed = await claimCurrency(interaction.guild.id, interaction.user.id, "DAILY", DAILY_AMOUNT);
   if (claimed) {
-    await interaction.reply({ content: `🌙 Daily claimed: **${DAILY_AMOUNT} Void** added to your balance.` });
+    await interaction.reply({ content: `🌙 Daily claimed: **${DAILY_AMOUNT} Greybox Credits** added to your balance.` });
     return;
   }
   const wallet = await getOrCreateWallet(interaction.guild.id, interaction.user.id);

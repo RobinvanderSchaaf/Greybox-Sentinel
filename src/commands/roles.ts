@@ -11,13 +11,13 @@ import {
 
 export const data = new SlashCommandBuilder()
     .setName("roles")
-    .setDescription("Choose your VoidZer0 roles.")
+    .setDescription("Choose your Greybox Sentinel roles.")
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageRoles);
 
 export async function execute(interaction: ChatInputCommandInteraction) {
     const embed = new EmbedBuilder()
-        .setColor(0x8b5cf6)
-        .setTitle("🟣 VOIDZER0 — ROLES")
+        .setColor(0x858b96)
+        .setTitle("🟣 GREYBOX SENTINEL — ROLES")
         .setDescription(
             [
                 "**Choose what you're interested in.**",
@@ -39,7 +39,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
             ].join("\n")
         )
         .setFooter({
-            text: "VoidZer0 • Choose your signal",
+            text: "Greybox Sentinel • Choose your signal",
         });
 
     const interests = new ActionRowBuilder<ButtonBuilder>().addComponents(

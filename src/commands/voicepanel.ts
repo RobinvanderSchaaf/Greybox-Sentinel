@@ -15,7 +15,7 @@ export const data = new SlashCommandBuilder()
 
 export function buildVoicePanelPayload(ownerId?: string) {
   const embed = new EmbedBuilder()
-    .setColor(0x8b5cf6)
+    .setColor(0x858b96)
     .setTitle("🎛️ Dynamic Voice Control")
     .setDescription(
       [
@@ -31,7 +31,7 @@ export function buildVoicePanelPayload(ownerId?: string) {
         "Only the owner can use these controls while in their temporary room.",
       ].join("\n"),
     )
-    .setFooter({ text: "VOID.0 • Dynamic Voice System" });
+    .setFooter({ text: "GREYBOX CORE • Dynamic Voice System" });
 
   const row1 = new ActionRowBuilder<ButtonBuilder>().addComponents(
     new ButtonBuilder()

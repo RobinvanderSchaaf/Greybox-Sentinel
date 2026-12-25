@@ -6,7 +6,7 @@ import {
 
 export const data = new SlashCommandBuilder()
     .setName("serverinfo")
-    .setDescription("View information about VoidZer0.");
+    .setDescription("View information about Greybox Sentinel.");
 
 export async function execute(
     interaction: ChatInputCommandInteraction
@@ -28,12 +28,12 @@ export async function execute(
     ).size;
 
     const embed = new EmbedBuilder()
-        .setColor(0x8b5cf6)
+        .setColor(0x858b96)
         .setAuthor({
             name: guild.name,
             iconURL: guild.iconURL() ?? undefined,
         })
-        .setTitle("🟣 VOIDZER0 SERVER INFO")
+        .setTitle("🟣 GREYBOX SENTINEL SERVER INFO")
         .setThumbnail(guild.iconURL({ size: 256 }) ?? null)
         .addFields(
             {
@@ -90,7 +90,7 @@ export async function execute(
             }
         )
         .setFooter({
-            text: "VoidZer0 • Server Information",
+            text: "Greybox Sentinel • Server Information",
         })
         .setTimestamp();
 

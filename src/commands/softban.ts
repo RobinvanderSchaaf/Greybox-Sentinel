@@ -101,7 +101,7 @@ export async function execute(
         );
 
         const embed = new EmbedBuilder()
-            .setColor(0xf97316)
+            .setColor(0xc07a52)
             .setTitle("⚠️ SOFTBAN EXECUTED")
             .setDescription(
                 `**${user.tag}** has been softbanned.\n\n` +
@@ -131,7 +131,7 @@ export async function execute(
                 }
             )
             .setFooter({
-                text: "VoidZer0 • Moderation",
+                text: "Greybox Sentinel • Moderation",
             })
             .setTimestamp();
 
@@ -149,7 +149,7 @@ export async function execute(
                 `**Messages Deleted:** ${deleteDays} day${deleteDays === 1 ? "" : "s"}`,
                 `**Reason:** ${reason}`,
             ].join("\n"),
-            0xf97316
+            0xc07a52
         );
     } catch (error) {
         console.error(`❌ Failed to softban member: ${safeErrorMessage(error)}`);

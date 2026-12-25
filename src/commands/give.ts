@@ -3,7 +3,7 @@ import { transferCurrency } from "../utils/economy.js";
 
 export const data = new SlashCommandBuilder()
   .setName("give")
-  .setDescription("Give Void currency to another server member.")
+  .setDescription("Give Greybox Credits to another server member.")
   .addUserOption((option) => option.setName("member").setDescription("Who should receive the currency?").setRequired(true))
   .addIntegerOption((option) => option.setName("amount").setDescription("Amount to transfer.").setRequired(true).setMinValue(1).setMaxValue(100000));
 
@@ -25,8 +25,8 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
   }
   const transferred = await transferCurrency(interaction.guild.id, interaction.user.id, recipient.id, amount);
   if (!transferred) {
-    await interaction.reply({ content: "You don't have enough Void currency for that transfer.", ephemeral: true });
+    await interaction.reply({ content: "You don't have enough Greybox Credits for that transfer.", ephemeral: true });
     return;
   }
-  await interaction.reply({ content: `◈ You gave **${amount.toLocaleString()} Void** to ${recipient}.`, allowedMentions: { users: [recipient.id] } });
+  await interaction.reply({ content: `◈ You gave **${amount.toLocaleString()} Greybox Credits** to ${recipient}.`, allowedMentions: { users: [recipient.id] } });
 }

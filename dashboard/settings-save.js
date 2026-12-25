@@ -1,10 +1,9 @@
 (() => {
-  const formIds = ["brandingForm", "onboardingForm", "xpForm", "automodForm", "featureForm", "protectionForm", "blockedTermsForm", "rewardForm", "shopForm"];
+  const formIds = ["onboardingForm", "xpForm", "automodForm", "featureForm", "protectionForm", "blockedTermsForm", "rewardForm", "shopForm"];
   const dirty = new Set();
   const byId = (id) => document.getElementById(id);
   const values = (id) => [...byId(id).selectedOptions].map((option) => option.value).filter(Boolean);
   const statusIds = {
-    brandingForm: "brandingStatus",
     onboardingForm: "onboardingStatus",
     xpForm: "xpStatus",
     automodForm: "automodStatus",
@@ -56,20 +55,6 @@
   }, true);
 
   function payloadFor(formId) {
-    if (formId === "brandingForm") return {
-      action: "branding",
-      theme: byId("themePreset").value,
-      staffRoleIds: values("dashboardStaffRoles"),
-      botName: byId("botName").value,
-      communityName: byId("communityName").value,
-      currencyName: byId("currencyName").value,
-      accentColor: byId("accentColor").value,
-      backgroundColor: byId("backgroundColor").value,
-      panelColor: byId("panelColor").value,
-      textColor: byId("textColor").value,
-      logoUrl: byId("logoUrl").value,
-      backgroundImageUrl: byId("backgroundImageUrl").value,
-    };
     if (formId === "onboardingForm") return {
       action: "onboarding",
       welcomeChannelId: byId("welcomeChannel").value,
@@ -156,11 +141,6 @@
     return result;
   }
 
-  async function applyBranding() {
-    const response = await fetch("/api/branding", { credentials: "same-origin", cache: "no-store" });
-    if (response.ok) window.applyCommunityBranding?.(await response.json());
-  }
-
   button.addEventListener("click", async () => {
     const initialDirty = [...dirty];
     for (const formId of initialDirty) {
@@ -171,7 +151,6 @@
     label.textContent = "Saving…";
     const xpDirty = initialDirty.some((id) => id === "xpForm" || id === "automodForm");
     const groups = [
-      { ids: ["brandingForm"], active: initialDirty.includes("brandingForm") },
       { ids: ["onboardingForm"], active: initialDirty.includes("onboardingForm") },
       { ids: ["xpForm", "automodForm"], active: xpDirty },
       { ids: ["featureForm"], active: initialDirty.includes("featureForm") },
@@ -196,7 +175,6 @@
             status.style.color = "var(--green)";
           }
         }
-        if (formId === "brandingForm") await applyBranding();
         refreshButton();
       }
       if (initialDirty.includes("rewardForm") || initialDirty.includes("shopForm")) {

@@ -6,7 +6,7 @@ import {
 
 export const data = new SlashCommandBuilder()
     .setName("profile")
-    .setDescription("View your VoidZer0 profile.");
+    .setDescription("View your Greybox Sentinel profile.");
 
 export async function execute(
     interaction: ChatInputCommandInteraction
@@ -29,12 +29,12 @@ export async function execute(
         .join(" ") || "No roles";
 
     const embed = new EmbedBuilder()
-        .setColor(0x8b5cf6)
+        .setColor(0x858b96)
         .setAuthor({
             name: member.user.tag,
             iconURL: member.user.displayAvatarURL(),
         })
-        .setTitle("🟣 VOID PROFILE")
+        .setTitle("🟣 GREYBOX PROFILE")
         .setThumbnail(member.user.displayAvatarURL({ size: 256 }))
         .addFields(
             {
@@ -48,7 +48,7 @@ export async function execute(
                 inline: true,
             },
             {
-                name: "📅 Joined VoidZer0",
+                name: "📅 Joined Greybox Sentinel",
                 value: `<t:${Math.floor(
                     member.joinedTimestamp! / 1000
                 )}:F>`,
@@ -68,7 +68,7 @@ export async function execute(
             }
         )
         .setFooter({
-            text: "VoidZer0 • Void Profile",
+            text: "Greybox Sentinel • Member Profile",
         })
         .setTimestamp();
 

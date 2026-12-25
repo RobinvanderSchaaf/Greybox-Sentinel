@@ -50,7 +50,7 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
     }
 
     const embed = new EmbedBuilder()
-      .setColor(0x8b5cf6)
+      .setColor(0x858b96)
       .setTitle(query ? `🎞️ ${query}` : "🎞️ Random GIF")
       .setURL(typeof payload.data?.url === "string" ? payload.data.url : "https://giphy.com")
       .setImage(imageUrl)
