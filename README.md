@@ -48,7 +48,7 @@ Greybox Sentinel is a Discord community and moderation bot. **Greybox Nexus** is
 
 Nexus is a staff-only local web dashboard with these pages:
 
-- **Setup:** links to the main configuration areas.
+- **Overview:** shows Greybox Sentinel status, suggestion/giveaway/event/application counts, feature state, and links to the main control areas.
 - **Suggestions:** search, filter, accept/decline/plan suggestions, and add a community-facing staff note.
 - **Moderation:** inspect warnings, bans, timeouts, kicks and recent moderation records; take actions allowed by Discord permissions and role hierarchy.
 - **Members:** search and filter members, open profiles, and review XP, roles, timeouts, and warning history.
@@ -70,7 +70,7 @@ Sign-in uses Discord OAuth. The server owner and members with Manage Server can 
 
 1. Copy `.env.example` to `.env` and set `DATABASE_URL`, `DISCORD_TOKEN`, `CLIENT_ID`, and `GUILD_ID`. Keep `.env` private.
 2. Install dependencies with `npm install`.
-3. Apply the Prisma schema updates. Preview first, then apply:
+3. If using Neon, set `DATABASE_URL` to the pooled connection string for the running bot and optionally set `DIRECT_URL` to Neon's direct, unpooled connection string for schema updates. The Prisma CLI uses `DIRECT_URL` when it is set. Apply schema updates by previewing first:
 
    ```powershell
    .\node_modules\.bin\prisma.cmd db update --dry-run

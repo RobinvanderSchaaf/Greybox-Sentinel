@@ -11,7 +11,7 @@ export default definePrismaConfig({
   orm: ormConfig({
     contract: prisma7Schema("prisma/schema.prisma"),
     db: {
-      connection: process.env["DATABASE_URL"]!,
+      connection: process.env["DIRECT_URL"]?.trim() || process.env["DATABASE_URL"]!,
     },
   }),
 });
