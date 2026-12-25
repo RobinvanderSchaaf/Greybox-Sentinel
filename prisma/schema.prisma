@@ -46,8 +46,8 @@ model GuildConfig {
   sentinelRepository    String   @default("RobinvanderSchaaf/Greybox-Sentinel")
   studioRepository      String?
   studioBranch          String   @default("main")
-  lastSentinelMajorVersion Int?
-  lastStudioMajorVersion Int?
+  lastSentinelVersion String?
+  lastStudioVersion String?
   suggestionsChannelId  String?
   ticketPanelChannelId  String?
   ticketCategoryId      String?

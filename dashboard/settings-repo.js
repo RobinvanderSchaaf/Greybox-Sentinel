@@ -11,7 +11,11 @@
     const node = document.createElement("option"); node.value = value; node.textContent = label; select.append(node);
   };
   const status = document.getElementById("studioRepoStatus");
-  Promise.all([get("/api/settings"), get("/api/repo-status")]).then(([settings, repo]) => {
+  const logs = document.getElementById("piServiceLogs");
+  const loadLogs = () => get("/api/service-logs").then((data) => { logs.textContent = data.lines || "No recent log entries."; }).catch((error) => { logs.textContent = error.message; });
+  document.getElementById("refreshPiLogs").addEventListener("click", loadLogs);
+  void loadLogs();
+  get("/api/settings").then((settings) => {
     const updates = settings.updates;
     for (const [id, key, placeholder] of [["sentinelUpdatesChannel", "sentinelUpdatesChannelId", "Select a channel"], ["studioUpdatesChannel", "studioUpdatesChannelId", "Select a channel"]]) {
       const select = document.getElementById(id); option(select, "", placeholder);
@@ -22,6 +26,8 @@
     document.getElementById("sentinelRepository").value = updates.sentinelRepository;
     document.getElementById("studioRepository").value = updates.studioRepository;
     document.getElementById("studioBranch").value = updates.studioBranch;
+  }).catch((error) => { status.textContent = error.message; });
+  get("/api/repo-status").then((repo) => {
     if (!repo.configured) status.textContent = repo.message;
     else if (repo.error) status.textContent = `${repo.repository} · ${repo.branch}: ${repo.error}`;
     else {
@@ -32,5 +38,5 @@
       status.textContent = parts.join("\n");
       status.style.whiteSpace = "pre-line";
     }
-  }).catch((error) => { status.textContent = error.message; });
+  }).catch((error) => { status.textContent = `Repository status unavailable: ${error.message}`; });
 })();

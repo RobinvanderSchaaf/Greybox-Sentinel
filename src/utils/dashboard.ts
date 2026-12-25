@@ -235,6 +235,14 @@ export function startDashboard(client: Client): void {
           sendJson(response, 200, await getRepoStatus(guildId));
           return;
         }
+        if (method === "GET" && url.pathname === "/api/service-logs") {
+          const { execFile } = await import("node:child_process");
+          execFile("journalctl", ["-u", "greybox-sentinel.service", "-n", "100", "--no-pager", "-o", "short-iso"], { timeout: 8000, maxBuffer: 256 * 1024 }, (error, stdout) => {
+            if (error) sendJson(response, 503, { error: "Pi service logs are unavailable. Check that the dashboard user can read the system journal." });
+            else sendJson(response, 200, { lines: stdout });
+          });
+          return;
+        }
         if (method === "GET" && url.pathname === "/api/music") {
           const guild = client.guilds.cache.get(guildId);
           const snapshot = getMusicSessionSnapshot(guildId);

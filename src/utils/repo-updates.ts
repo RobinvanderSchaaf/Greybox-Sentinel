@@ -3,11 +3,6 @@ import { getOrCreateGuildConfig, updateGuildConfig } from "./guild-config.js";
 import { optionalEnv } from "./env.js";
 
 const REPO_PATTERN = /^[A-Za-z0-9_.-]{1,100}\/[A-Za-z0-9_.-]{1,100}$/;
-const majorVersion = (tag: string): number | null => {
-  const match = /^v?(\d+)\.\d+\.\d+(?:[-+].*)?$/i.exec(tag.trim());
-  return match ? Number(match[1]) : null;
-};
-
 type Release = { tag_name: string; name?: string | null; html_url: string; body?: string | null; published_at?: string | null };
 type Tag = { name: string; commit: { sha: string } };
 function versionParts(tag: string): number[] | null {
@@ -66,41 +61,40 @@ async function checkRelease(client: Client, guildId: string, kind: "sentinel" | 
   const config = await getOrCreateGuildConfig(guildId);
   const repository = kind === "sentinel" ? config.sentinelRepository : config.studioRepository;
   const channelId = kind === "sentinel" ? config.sentinelUpdatesChannelId : config.studioUpdatesChannelId;
-  const versionField = kind === "sentinel" ? "lastSentinelMajorVersion" : "lastStudioMajorVersion";
+  const versionField = kind === "sentinel" ? "lastSentinelVersion" : "lastStudioVersion";
   if (!repository || !validRepository(repository)) return;
   let release: Release | null = null;
   let tag: Tag;
   try {
     const tags = await github<Tag[]>(`/repos/${repository}/tags?per_page=100`);
-    const versioned = tags.filter((entry) => majorVersion(entry.name) !== null).sort(compareTags);
+  const versioned = tags.filter((entry) => versionParts(entry.name) !== null).sort(compareTags);
     if (!versioned.length) return;
     tag = versioned[0];
     release = await github<Release>(`/repos/${repository}/releases/tags/${encodeURIComponent(tag.name)}`).catch(() => null);
   }
   catch (error) { if (!(error instanceof Error && error.message.includes("not found"))) console.warn(`[updates] Could not check ${repository}:`, error); return; }
-  const major = majorVersion(tag.name);
-  if (major === null) return;
+  const version = tag.name.replace(/^v/i, "");
   const saved = config[versionField];
   if (saved === null) {
-    await updateGuildConfig(guildId, { [versionField]: major } as never);
+    await updateGuildConfig(guildId, { [versionField]: version } as never);
     return;
   }
-  if (major <= saved) return;
+  if (compareTags({ name: version, commit: { sha: "" } }, { name: saved, commit: { sha: "" } }) <= 0) return;
   if (!channelId) return;
   const guild = client.guilds.cache.get(guildId);
   const channel = guild?.channels.cache.get(channelId);
   if (!guild || !channel || !channel.isTextBased() || !("send" in channel)) return;
   const tagUrl = `https://github.com/${repository}/tree/${encodeURIComponent(tag.name)}`;
-  const description = (release?.body || `A new major version tag, ${tag.name}, is available.`).slice(0, 3800);
+  const description = (release?.body || `A new version tag, ${tag.name}, is available.`).slice(0, 3800);
   const embed = new EmbedBuilder()
     .setColor(0x929aa4)
-    .setTitle(`${kind === "sentinel" ? "Greybox Sentinel" : "Greybox Studios"} · Major update ${tag.name}`)
+    .setTitle(`${kind === "sentinel" ? "Greybox Sentinel" : "Greybox Studios"} · Update ${tag.name}`)
     .setURL(release?.html_url ?? tagUrl)
     .setDescription(description)
-    .setFooter({ text: `${repository} · major version ${saved} → ${major}` });
+    .setFooter({ text: `${repository} · ${saved} → ${version}` });
   try {
     await (channel as TextChannel).send({ embeds: [embed], allowedMentions: { parse: [] } });
-    await updateGuildConfig(guildId, { [versionField]: major } as never);
+    await updateGuildConfig(guildId, { [versionField]: version } as never);
   } catch (error) {
     console.error(`[updates] Could not announce ${repository}:`, error);
   }

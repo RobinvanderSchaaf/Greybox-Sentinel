@@ -34,7 +34,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'807adc8a66f7e881fa511d2b31da633ba61c00f8946797de0e6a3d74c1744f75'>;
+  StorageHashBase<'67815420c39504829da0b9209ca1b014bd61b656725ae646ac093f4ad45e8bfa'>;
 export type ExecutionHash =
   ExecutionHashBase<'9ce272549dd45cf14c99a2d62616cbd3f30e73e70c8023a21b36adf7b21009e7'>;
 export type ProfileHash =
@@ -323,8 +323,8 @@ export type FieldOutputTypes = {
       readonly guildId: CodecTypes['pg/text@1']['output'];
       readonly id: CodecTypes['pg/text@1']['output'];
       readonly inviteProtection: CodecTypes['pg/bool@1']['output'];
-      readonly lastSentinelMajorVersion: CodecTypes['pg/int4@1']['output'] | null;
-      readonly lastStudioMajorVersion: CodecTypes['pg/int4@1']['output'] | null;
+      readonly lastSentinelVersion: CodecTypes['pg/text@1']['output'] | null;
+      readonly lastStudioVersion: CodecTypes['pg/text@1']['output'] | null;
       readonly linkProtection: CodecTypes['pg/bool@1']['output'];
       readonly modLogChannelId: CodecTypes['pg/text@1']['output'] | null;
       readonly musicDeleteLinkMessages: CodecTypes['pg/bool@1']['output'];
@@ -570,8 +570,8 @@ export type FieldInputTypes = {
       readonly guildId: CodecTypes['pg/text@1']['input'];
       readonly id: CodecTypes['pg/text@1']['input'];
       readonly inviteProtection: CodecTypes['pg/bool@1']['input'];
-      readonly lastSentinelMajorVersion: CodecTypes['pg/int4@1']['input'] | null;
-      readonly lastStudioMajorVersion: CodecTypes['pg/int4@1']['input'] | null;
+      readonly lastSentinelVersion: CodecTypes['pg/text@1']['input'] | null;
+      readonly lastStudioVersion: CodecTypes['pg/text@1']['input'] | null;
       readonly linkProtection: CodecTypes['pg/bool@1']['input'];
       readonly modLogChannelId: CodecTypes['pg/text@1']['input'] | null;
       readonly musicDeleteLinkMessages: CodecTypes['pg/bool@1']['input'];
@@ -817,8 +817,8 @@ export type StorageColumnTypes = {
       readonly guildId: CodecTypes['pg/text@1']['output'];
       readonly id: CodecTypes['pg/text@1']['output'];
       readonly inviteProtection: CodecTypes['pg/bool@1']['output'];
-      readonly lastSentinelMajorVersion: CodecTypes['pg/int4@1']['output'] | null;
-      readonly lastStudioMajorVersion: CodecTypes['pg/int4@1']['output'] | null;
+      readonly lastSentinelVersion: CodecTypes['pg/text@1']['output'] | null;
+      readonly lastStudioVersion: CodecTypes['pg/text@1']['output'] | null;
       readonly linkProtection: CodecTypes['pg/bool@1']['output'];
       readonly modLogChannelId: CodecTypes['pg/text@1']['output'] | null;
       readonly musicDeleteLinkMessages: CodecTypes['pg/bool@1']['output'];
@@ -1064,8 +1064,8 @@ export type StorageColumnInputTypes = {
       readonly guildId: CodecTypes['pg/text@1']['input'];
       readonly id: CodecTypes['pg/text@1']['input'];
       readonly inviteProtection: CodecTypes['pg/bool@1']['input'];
-      readonly lastSentinelMajorVersion: CodecTypes['pg/int4@1']['input'] | null;
-      readonly lastStudioMajorVersion: CodecTypes['pg/int4@1']['input'] | null;
+      readonly lastSentinelVersion: CodecTypes['pg/text@1']['input'] | null;
+      readonly lastStudioVersion: CodecTypes['pg/text@1']['input'] | null;
       readonly linkProtection: CodecTypes['pg/bool@1']['input'];
       readonly modLogChannelId: CodecTypes['pg/text@1']['input'] | null;
       readonly musicDeleteLinkMessages: CodecTypes['pg/bool@1']['input'];
@@ -1317,8 +1317,8 @@ export namespace Models {
     guildId: CodecTypes['pg/text@1']['output'];
     id: CodecTypes['pg/text@1']['output'];
     inviteProtection: CodecTypes['pg/bool@1']['output'];
-    lastSentinelMajorVersion: CodecTypes['pg/int4@1']['output'] | null;
-    lastStudioMajorVersion: CodecTypes['pg/int4@1']['output'] | null;
+    lastSentinelVersion: CodecTypes['pg/text@1']['output'] | null;
+    lastStudioVersion: CodecTypes['pg/text@1']['output'] | null;
     linkProtection: CodecTypes['pg/bool@1']['output'];
     modLogChannelId: CodecTypes['pg/text@1']['output'] | null;
     musicDeleteLinkMessages: CodecTypes['pg/bool@1']['output'];
@@ -2032,14 +2032,14 @@ type ContractBase = Omit<
                     readonly value: DefaultLiteralValue<'pg/bool@1', true>;
                   };
                 };
-                readonly lastSentinelMajorVersion: {
-                  readonly nativeType: 'int4';
-                  readonly codecId: 'pg/int4@1';
+                readonly lastSentinelVersion: {
+                  readonly nativeType: 'text';
+                  readonly codecId: 'pg/text@1';
                   readonly nullable: true;
                 };
-                readonly lastStudioMajorVersion: {
-                  readonly nativeType: 'int4';
-                  readonly codecId: 'pg/int4@1';
+                readonly lastStudioVersion: {
+                  readonly nativeType: 'text';
+                  readonly codecId: 'pg/text@1';
                   readonly nullable: true;
                 };
                 readonly linkProtection: {
@@ -3682,13 +3682,13 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
               };
-              readonly lastSentinelMajorVersion: {
+              readonly lastSentinelVersion: {
                 readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly lastStudioMajorVersion: {
+              readonly lastStudioVersion: {
                 readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly linkProtection: {
                 readonly nullable: false;
@@ -3904,8 +3904,8 @@ type ContractBase = Omit<
                 readonly guildId: { readonly column: 'guildId' };
                 readonly id: { readonly column: 'id' };
                 readonly inviteProtection: { readonly column: 'inviteProtection' };
-                readonly lastSentinelMajorVersion: { readonly column: 'lastSentinelMajorVersion' };
-                readonly lastStudioMajorVersion: { readonly column: 'lastStudioMajorVersion' };
+                readonly lastSentinelVersion: { readonly column: 'lastSentinelVersion' };
+                readonly lastStudioVersion: { readonly column: 'lastStudioVersion' };
                 readonly linkProtection: { readonly column: 'linkProtection' };
                 readonly modLogChannelId: { readonly column: 'modLogChannelId' };
                 readonly musicDeleteLinkMessages: { readonly column: 'musicDeleteLinkMessages' };

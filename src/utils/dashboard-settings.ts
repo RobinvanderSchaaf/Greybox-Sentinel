@@ -198,8 +198,8 @@ export async function handleSettingsApi(
         studioRepository: studioRepository || null,
         studioBranch,
         studioUpdatesChannelId,
-        ...(current.sentinelRepository !== sentinelRepository ? { lastSentinelMajorVersion: null } : {}),
-        ...(current.studioRepository !== (studioRepository || null) ? { lastStudioMajorVersion: null } : {}),
+        ...(current.sentinelRepository !== sentinelRepository ? { lastSentinelVersion: null } : {}),
+        ...(current.studioRepository !== (studioRepository || null) ? { lastStudioVersion: null } : {}),
       };
       await updateGuildConfig(guildId, updates);
       await writeDashboardAudit(guildId, user.id, "Repository update settings changed", null, `${sentinelRepository}; ${studioRepository || "Studio repository not configured"}`);

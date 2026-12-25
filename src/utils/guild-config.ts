@@ -14,8 +14,8 @@ export interface GuildConfigSettings {
     sentinelRepository: string;
     studioRepository: string | null;
     studioBranch: string;
-    lastSentinelMajorVersion: number | null;
-    lastStudioMajorVersion: number | null;
+    lastSentinelVersion: string | null;
+    lastStudioVersion: string | null;
     suggestionsChannelId: string | null;
     ticketPanelChannelId: string | null;
     ticketCategoryId: string | null;
@@ -95,8 +95,8 @@ function normalizeConfig(
         sentinelRepository: config.sentinelRepository || "RobinvanderSchaaf/Greybox-Sentinel",
         studioRepository: config.studioRepository ?? "RobinvanderSchaaf/Prototyping",
         studioBranch: config.studioBranch || "main",
-        lastSentinelMajorVersion: config.lastSentinelMajorVersion ?? null,
-        lastStudioMajorVersion: config.lastStudioMajorVersion ?? null,
+        lastSentinelVersion: config.lastSentinelVersion ?? null,
+        lastStudioVersion: config.lastStudioVersion ?? null,
         suggestionsChannelId: config.suggestionsChannelId ?? optionalEnv("SUGGESTIONS_CHANNEL_ID") ?? null,
         ticketPanelChannelId: config.ticketPanelChannelId ?? optionalEnv("TICKET_PANEL_CHANNEL_ID") ?? null,
         ticketCategoryId: config.ticketCategoryId ?? optionalEnv("TICKET_CATEGORY_ID") ?? null,
@@ -150,8 +150,8 @@ function defaultsForGuild(): Omit<GuildConfigSettings, "guildId"> {
         sentinelRepository: "RobinvanderSchaaf/Greybox-Sentinel",
         studioRepository: "RobinvanderSchaaf/Prototyping",
         studioBranch: "main",
-        lastSentinelMajorVersion: null,
-        lastStudioMajorVersion: null,
+        lastSentinelVersion: null,
+        lastStudioVersion: null,
         suggestionsChannelId: optionalEnv("SUGGESTIONS_CHANNEL_ID") ?? null,
         ticketPanelChannelId: optionalEnv("TICKET_PANEL_CHANNEL_ID") ?? null,
         ticketCategoryId: optionalEnv("TICKET_CATEGORY_ID") ?? null,
