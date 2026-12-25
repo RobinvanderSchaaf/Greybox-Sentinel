@@ -63,6 +63,7 @@ export async function handleSettingsApi(
   const { guild, member } = access;
   if (request.method === "GET" && pathname === "/api/settings") {
     try {
+      await guild.channels.fetch();
       const [config, rewards, shopItems] = await Promise.all([
         getOrCreateGuildConfig(guild.id),
         db.orm.public.XPLevelReward.where({ guildId }).all(),
