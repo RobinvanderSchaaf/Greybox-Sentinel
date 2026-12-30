@@ -60,7 +60,7 @@ export async function getRepoStatus(guildId: string) {
 async function checkRelease(client: Client, guildId: string, kind: "sentinel" | "studio") {
   const config = await getOrCreateGuildConfig(guildId);
   const repository = kind === "sentinel" ? config.sentinelRepository : config.studioRepository;
-  const channelId = kind === "sentinel" ? config.sentinelUpdatesChannelId : config.studioUpdatesChannelId;
+  let channelId = kind === "sentinel" ? config.sentinelUpdatesChannelId : config.studioUpdatesChannelId;
   const versionField = kind === "sentinel" ? "lastSentinelVersion" : "lastStudioVersion";
   if (!repository || !validRepository(repository)) return;
   let release: Release | null = null;
@@ -72,14 +72,29 @@ async function checkRelease(client: Client, guildId: string, kind: "sentinel" | 
     tag = versioned[0];
     release = await github<Release>(`/repos/${repository}/releases/tags/${encodeURIComponent(tag.name)}`).catch(() => null);
   }
-  catch (error) { if (!(error instanceof Error && error.message.includes("not found"))) console.warn(`[updates] Could not check ${repository}:`, error); return; }
+  catch (error) { console.error(`[updates] ${kind} check failed for ${repository}:`, error); return; }
   const version = tag.name.replace(/^v/i, "");
   const saved = config[versionField];
-  if (saved !== null && compareTags({ name: version, commit: { sha: "" } }, { name: saved, commit: { sha: "" } }) <= 0) return;
-  if (!channelId) return;
+  if (saved !== null && compareTags({ name: version, commit: { sha: "" } }, { name: saved, commit: { sha: "" } }) <= 0) {
+    console.info(`[updates] ${kind}: ${repository} is current at ${version}.`);
+    return;
+  }
   const guild = client.guilds.cache.get(guildId);
-  const channel = guild?.channels.cache.get(channelId);
-  if (!guild || !channel || !channel.isTextBased() || !("send" in channel)) return;
+  if (!guild) { console.error(`[updates] ${kind}: configured Discord server is unavailable.`); return; }
+  if (!channelId) {
+    const channelName = kind === "sentinel" ? "sentinel-updates" : "studio-updates";
+    const channels = await guild.channels.fetch().catch((error) => { console.error(`[updates] Could not fetch Discord channels:`, error); return null; });
+    const match = channels?.find((item) => item?.isTextBased() && item.name.toLowerCase() === channelName);
+    if (match) {
+      channelId = match.id;
+      await updateGuildConfig(guildId, { [kind === "sentinel" ? "sentinelUpdatesChannelId" : "studioUpdatesChannelId"]: channelId } as never);
+    }
+  }
+  const channel = channelId ? guild.channels.cache.get(channelId) : null;
+  if (!channel || !channel.isTextBased() || !("send" in channel)) {
+    console.error(`[updates] ${kind}: no usable update channel is configured or found by its expected name.`);
+    return;
+  }
   const tagUrl = `https://github.com/${repository}/tree/${encodeURIComponent(tag.name)}`;
   const description = (release?.body || `A new version tag, ${tag.name}, is available.`).slice(0, 3800);
   const embed = new EmbedBuilder()
@@ -91,6 +106,7 @@ async function checkRelease(client: Client, guildId: string, kind: "sentinel" | 
   try {
     await (channel as TextChannel).send({ embeds: [embed], allowedMentions: { parse: [] } });
     await updateGuildConfig(guildId, { [versionField]: version } as never);
+    console.info(`[updates] Posted ${repository} ${tag.name} to #${channel.name}.`);
   } catch (error) {
     console.error(`[updates] Could not announce ${repository}:`, error);
   }
