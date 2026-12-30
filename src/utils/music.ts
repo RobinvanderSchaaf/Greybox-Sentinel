@@ -55,6 +55,7 @@ const MAX_PERSISTED_TRACKS = MAX_QUEUE_SIZE + 1;
 const MAX_PLAYLIST_TRACKS = 20;
 const MAX_TRACK_DURATION_SECONDS = 5 * 60;
 const IDLE_DISCONNECT_MS = 3 * 60_000;
+const MAX_EARLY_PLAYBACK_RETRIES = 2;
 const MAX_LINKS_PER_USER_PER_MINUTE = 8;
 const linkRate = new Map<string, number[]>();
 const queueWrites = new Map<string, Promise<void>>();
@@ -563,13 +564,14 @@ async function openSession(guild: Guild, voiceChannel: VoiceBasedChannel, textCh
     const finishedTrack = session.current;
     const playedMs = previousState.status === AudioPlayerStatus.Playing ? previousState.resource.playbackDuration : 0;
     const expectedMs = (finishedTrack.durationSeconds ?? 0) * 1000;
-    if (!session.skipRequested && expectedMs > 0 && playedMs + 15_000 < expectedMs && (finishedTrack.playbackRetryCount ?? 0) < 1) {
+    if (!session.skipRequested && expectedMs > 0 && playedMs + 15_000 < expectedMs && (finishedTrack.playbackRetryCount ?? 0) < MAX_EARLY_PLAYBACK_RETRIES) {
       finishedTrack.playbackRetryCount = (finishedTrack.playbackRetryCount ?? 0) + 1;
       session.current = null;
       session.queue.unshift(finishedTrack);
       void persistQueue(session);
       void updatePanel(session);
-      void notice(session, `⚠️ **${finishedTrack.title}** ended early. Refreshing the audio stream and retrying once.`);
+      console.warn(`Music stream ended early in ${guild.name} after ${Math.round(playedMs / 1000)}s of ${Math.round(expectedMs / 1000)}s; retry ${finishedTrack.playbackRetryCount}/${MAX_EARLY_PLAYBACK_RETRIES}.`);
+      void notice(session, `⚠️ **${finishedTrack.title}** ended early. Refreshing its audio stream and retrying (${finishedTrack.playbackRetryCount}/${MAX_EARLY_PLAYBACK_RETRIES}).`);
       void playNext(session);
       session.skipRequested = false;
       return;
