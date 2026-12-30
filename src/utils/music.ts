@@ -625,6 +625,49 @@ export async function handleMusicCommand(interaction: ChatInputCommandInteractio
   const action = interaction.options.getSubcommand();
   let session = sessions.get(guild.id);
 
+  if (action === "add") {
+    const query = interaction.options.getString("song", true).trim();
+    if (session && interaction.channelId !== session.textChannelId) {
+      await interaction.reply({ content: `Use /music add in <#${session.textChannelId}> so the request goes into the active queue.`, ephemeral: true, allowedMentions: { parse: [] } });
+      return;
+    }
+    if (session && session.queue.length >= MAX_QUEUE_SIZE) {
+      await interaction.reply({ content: `The queue is full (${MAX_QUEUE_SIZE} songs).`, ephemeral: true });
+      return;
+    }
+    const voiceChannel = !session && interaction.member && "voice" in interaction.member ? interaction.member.voice.channel : null;
+    if (!session && (!voiceChannel || voiceChannel.type !== ChannelType.GuildVoice)) {
+      await interaction.reply({ content: "Join a regular voice channel first, then use `/music add`.", ephemeral: true });
+      return;
+    }
+
+    await interaction.deferReply({ ephemeral: true });
+    try {
+      let track: MusicTrack | undefined;
+      if (/^https?:\/\//i.test(query)) {
+        const resolved = await resolveTracks(query, interaction.user.id, config.musicMaxTrackDurationSeconds);
+        if (!resolved || resolved.tracks.length !== 1) throw new Error("Use one song link at a time; playlists aren’t supported by `/music add`. ");
+        track = resolved.tracks[0];
+      } else {
+        const matches = await youtube.search(query, { type: SearchType.Video, limit: 10 });
+        const video = matches.find((item) => !item.isLive && !item.isUpcoming && (item.lengthSeconds ?? 0) > 0 && (item.lengthSeconds ?? Infinity) <= config.musicMaxTrackDurationSeconds);
+        if (!video) throw new Error(`I couldn't find a playable YouTube song ${formatSongTime(config.musicMaxTrackDurationSeconds)} or shorter.`);
+        track = musicTrackFromVideo(video, interaction.user.id);
+      }
+      if (!track) throw new Error("I couldn't find that song.");
+      if (!session) {
+        const resumed = await openSessionWithSavedQueue(guild, voiceChannel!, interaction.channelId, interaction.user.id);
+        session = resumed.session;
+      }
+      if (session.queue.length >= MAX_QUEUE_SIZE) throw new Error(`The queue is full (${MAX_QUEUE_SIZE} songs).`);
+      const position = await queueTracks(session, [track]);
+      await interaction.editReply({ content: `🎵 Added [${track.title}](${track.url}) to the queue at position **${position}**.` });
+    } catch (error) {
+      await interaction.editReply({ content: error instanceof Error ? error.message : "I couldn't add that song." });
+    }
+    return;
+  }
+
   if (action === "random" || action === "random-queue") {
     const genre = interaction.options.getString("genre", true).trim().replace(/\s+/g, " ");
     if (session && interaction.channelId !== session.textChannelId) {
