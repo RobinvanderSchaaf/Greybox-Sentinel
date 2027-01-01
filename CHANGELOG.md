@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- Removed boxed card surfaces and tile styling across Nexus pages; content now uses open sections and rows.
+
 ## 1.2.0
 
 - Reworked the Nexus dashboard with a vibrant glass theme, shared navigation, and a professional sans-serif font.

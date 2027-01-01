@@ -17,7 +17,7 @@
     @media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;padding:13px 18px;border-right:0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{padding:0}.nav-label,.side-note{display:none}.nav-link{padding:9px 12px}.stats{grid-template-columns:repeat(2,1fr)}main{padding-top:25px}}
     @media(max-width:580px){.topbar{align-items:flex-start}.user-area{gap:6px}.user-name{display:none}.stats{gap:8px}.stat{padding:13px}.stat-value{font-size:23px}.card{padding:15px}.card-footer{grid-template-columns:1fr}.actions{justify-content:space-between}.count{margin-left:0;width:100%}}
   </style>
-<link rel="stylesheet" href="/dashboard.css?v=greybox-glass-1"></head>
+<link rel="stylesheet" href="/dashboard.css?v=greybox-glass-2"></head>
 <body>
   <section id="login" class="login-wrap hidden"><div class="login-card"><div class="mark">◉</div><h1>Greybox Nexus</h1><p>Sign in with an authorized staff account to manage this server.</p><a class="login-btn" href="/auth/login">Continue with Discord</a></div></section>
   <div id="app" class="layout hidden">
@@ -42,6 +42,6 @@
     (async()=>{try{const user=await request("/api/me");document.getElementById("app").classList.remove("hidden");document.getElementById("login").classList.add("hidden");document.getElementById("userName").textContent=user.username;const avatar=document.getElementById("avatar");if(user.avatar){avatar.src=`https://cdn.discordapp.com/avatars/${encodeURIComponent(user.id)}/${encodeURIComponent(user.avatar)}.png?size=64`;avatar.classList.remove("hidden");document.getElementById("avatarFallback").classList.add("hidden")}else document.getElementById("avatarFallback").textContent=user.username.slice(0,1).toUpperCase();await load()}catch{}})();
     document.getElementById("search").addEventListener("input",render);document.getElementById("filter").addEventListener("change",render);document.getElementById("logout").addEventListener("click",async()=>{await request("/auth/logout",{method:"POST"}).catch(()=>{});showLogin()});
   </script>
-<script type="module" src="/dashboard-app.js?v=greybox-glass-1"></script>
+<script type="module" src="/dashboard-app.js?v=greybox-glass-2"></script>
 </body>
 </html>

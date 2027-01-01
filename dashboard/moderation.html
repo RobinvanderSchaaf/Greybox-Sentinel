@@ -15,7 +15,7 @@
     @media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{padding:13px 18px;border-right:0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{padding:0}.nav-label,.side-note{display:none}.sidebar nav{display:flex;gap:4px}.nav-link{padding:9px}.stats{grid-template-columns:repeat(2,1fr)}main{padding-top:24px}}
     @media(max-width:520px){.topbar{align-items:flex-start}.user-name{display:none}.form-grid{grid-template-columns:1fr}.form-grid .primary{width:100%}.record{display:block}.record-actions{margin-top:13px}.count{margin-left:0;width:100%}}
   </style>
-<link rel="stylesheet" href="/dashboard.css?v=greybox-glass-1"></head>
+<link rel="stylesheet" href="/dashboard.css?v=greybox-glass-2"></head>
 <body>
   <section id="login" class="login-wrap hidden"><div class="login-card"><div class="mark">◉</div><h1>Greybox Nexus</h1><p>Sign in with an authorized staff account to manage this server.</p><a class="login-btn" href="/auth/login">Continue with Discord</a></div></section>
   <div id="app" class="layout hidden">
@@ -56,6 +56,6 @@
     document.getElementById("logout").addEventListener("click",async()=>{await request("/auth/logout",{method:"POST"}).catch(()=>{});showLogin()});
     (async()=>{try{const user=await request("/api/me");document.getElementById("app").classList.remove("hidden");document.getElementById("login").classList.add("hidden");document.getElementById("userName").textContent=user.username;if(user.avatar){const image=document.getElementById("avatar");image.src=`https://cdn.discordapp.com/avatars/${encodeURIComponent(user.id)}/${encodeURIComponent(user.avatar)}.png?size=64`;image.classList.remove("hidden");document.getElementById("avatarFallback").classList.add("hidden")}else document.getElementById("avatarFallback").textContent=user.username.slice(0,1).toUpperCase();await load()}catch{}})();
   </script>
-<script type="module" src="/dashboard-app.js?v=greybox-glass-1"></script>
+<script type="module" src="/dashboard-app.js?v=greybox-glass-2"></script>
 </body>
 </html>

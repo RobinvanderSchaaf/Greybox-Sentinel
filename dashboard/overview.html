@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090d17">
   <title>Overview · Greybox Nexus</title>
-  <link rel="stylesheet" href="/dashboard.css?v=greybox-glass-1">
+  <link rel="stylesheet" href="/dashboard.css?v=greybox-glass-2">
 </head>
 <body>
   <section id="login" class="login-wrap hidden">
@@ -40,6 +40,6 @@
     async function load(){try{const [user,settings,suggestions,community]=await Promise.all([request("/api/me"),request("/api/settings"),request("/api/suggestions"),request("/api/community").catch(()=>null)]);document.getElementById("app").classList.remove("hidden");document.getElementById("userName").textContent=user.username;setText("userAvatar",(user.username||"G").trim().charAt(0).toUpperCase());setText("suggestionCount",suggestions.filter(item=>item.status==="OPEN").length);setText("giveawayCount",community?.giveaways.length??"—");setText("eventCount",community?.events.length??"—");setText("applicationCount",community?.applications.length??"—");setText("statusTitle","Greybox Sentinel is online");setText("statusDetail","Nexus is connected and the configured Greybox workspace is responding.");const pill=document.getElementById("statusPill");pill.textContent="OPERATIONAL";pill.classList.add("status-online");const list=document.getElementById("featureState");list.replaceChildren();for(const [label,key] of enabledFeatures){const row=document.createElement("div");row.className="feature-row";const name=document.createElement("span");name.textContent=label;const state=document.createElement("span");const enabled=Boolean(settings.features[key]);state.className=`feature-indicator ${enabled?"is-on":"is-off"}`;state.textContent=enabled?"ACTIVE":"OFF";row.append(name,state);list.append(row)}}catch(error){if(error.message==="Sign in required."){document.getElementById("login").classList.remove("hidden");return}setText("statusTitle","Some systems need attention");setText("statusDetail",error.message);const pill=document.getElementById("statusPill");pill.textContent="CHECK REQUIRED";pill.classList.add("status-attention");document.getElementById("app").classList.remove("hidden")}}
     document.getElementById("logout").addEventListener("click",async()=>{await fetch("/auth/logout",{method:"POST",credentials:"same-origin"}).catch(()=>{});location.reload()});load();
   </script>
-  <script type="module" src="/dashboard-app.js?v=greybox-glass-1"></script>
+  <script type="module" src="/dashboard-app.js?v=greybox-glass-2"></script>
 </body>
 </html>

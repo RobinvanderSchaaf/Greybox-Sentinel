@@ -226,3 +226,42 @@ td, th { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: l
   #floatingSaveChanges { right: 14px; bottom: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+/* Flat content treatment: glass belongs to the canvas and navigation, not cards. */
+.panel, .card, .record, .notice, .app-card, .hero, .steps, .step-detail,
+.readiness, .profile-head, .login-card, .login > .card, #login > .panel {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+.panel, .card, .record { padding: 18px 0 !important; }
+.panel { margin: 20px 0 !important; }
+.hero { min-height: 0 !important; margin: 16px 0 24px !important; padding: 16px 0 !important; }
+.stats { gap: 24px; }
+.stat, .stat + .stat { border: 0 !important; padding: 6px 0 !important; }
+.overview-stats { gap: 26px !important; margin: 19px 0 28px !important; }
+.overview-stats .stat { flex: 1 1 0; border: 0 !important; padding: 2px 0 !important; }
+.overview-grid { display: block !important; }
+.overview-grid > .panel { margin: 24px 0 !important; }
+.control-link { min-height: 48px; border: 0; padding: 8px 0; }
+.control-icon { width: 24px; height: 24px; border: 0; background: transparent; color: var(--accent-violet); }
+.feature-state { grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 0 24px; }
+.feature-row { border: 0; padding: 6px 0; }
+.item, .track, .app-card { border: 0 !important; border-radius: 0 !important; background: transparent !important; }
+.item { padding: 12px 0; }
+.records { gap: 18px; }
+.record { gap: 10px 18px; }
+.empty, .loading, .error, .restricted { border: 0; border-radius: 0; background: transparent; padding: 22px 0; }
+.notice { border-radius: 0; padding: 12px 0; }
+.overview-footer { display: none; }
+.status-pill { border-radius: 5px; }
+.card-footer { border: 0; }
+.vote { border-radius: 5px; }
+.step-nav, .step-number, .check, .code, .links a { border-radius: 5px !important; }
+@media (max-width: 760px) {
+  .overview-stats { gap: 14px 20px !important; }
+  .overview-grid > .panel { margin: 18px 0 !important; }
+}

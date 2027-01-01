@@ -75,3 +75,11 @@
 .cover-empty,.empty-icon{background:rgb(130 233 255 / 8%);color:var(--accent)}
 .progress-fill{background:linear-gradient(90deg,var(--accent),var(--accent-violet),var(--accent-pink))}
 .live-pill.is-live i{background:var(--green)}
+
+.music-card,.music-stat{padding:16px 0;border:0;border-radius:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.music-grid{gap:38px}
+.music-stats{gap:24px}
+.music-empty,.queue-empty{border:0;border-radius:0;background:transparent;padding-inline:0}
+.music-alert,.music-notice{border:0;border-radius:0;background:transparent;padding-inline:0}
+.queue-item{border-bottom:0;padding:8px 0}
+.queue-card{max-height:calc(100vh - 220px)}
