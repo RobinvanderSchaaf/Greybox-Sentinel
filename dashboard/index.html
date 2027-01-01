@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d1014">
+  <meta name="theme-color" content="#090d17">
   <title>Greybox Nexus • Suggestions</title>
   <style>
     :root{color-scheme:dark;--bg:#0d1014;--panel:#151a20;--panel2:#202027;--line:#30303a;--text:#f3f0fa;--muted:#aaa5b7;--accent:#aeb6c1;--green:#4ade80;--red:#fb7185;--amber:#fbbf24}
@@ -17,13 +17,13 @@
     @media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;padding:13px 18px;border-right:0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{padding:0}.nav-label,.side-note{display:none}.nav-link{padding:9px 12px}.stats{grid-template-columns:repeat(2,1fr)}main{padding-top:25px}}
     @media(max-width:580px){.topbar{align-items:flex-start}.user-area{gap:6px}.user-name{display:none}.stats{gap:8px}.stat{padding:13px}.stat-value{font-size:23px}.card{padding:15px}.card-footer{grid-template-columns:1fr}.actions{justify-content:space-between}.count{margin-left:0;width:100%}}
   </style>
-<link rel="stylesheet" href="/dashboard.css?v=greybox-logo-5"></head>
+<link rel="stylesheet" href="/dashboard.css?v=greybox-glass-1"></head>
 <body>
   <section id="login" class="login-wrap hidden"><div class="login-card"><div class="mark">◉</div><h1>Greybox Nexus</h1><p>Sign in with an authorized staff account to manage this server.</p><a class="login-btn" href="/auth/login">Continue with Discord</a></div></section>
   <div id="app" class="layout hidden">
     <aside id="dashboardSidebar" class="sidebar"></aside>
     <main>
-      <header class="topbar"><div><div class="eyebrow">Community management</div><h1 class="title">Suggestions</h1><p class="subtitle">Review ideas from your community and share staff decisions.</p></div><div class="user-area"><img id="avatar" class="avatar hidden" alt=""><span id="avatarFallback" class="avatar">V</span><span id="userName" class="user-name"></span><button id="logout" class="logout" type="button">Sign out</button></div></header>
+      <header class="topbar"><div><div class="eyebrow">Community</div><h1 class="title">Suggestions</h1><p class="subtitle">Review ideas and update their status.</p></div><div class="user-area"><img id="avatar" class="avatar hidden" alt=""><span id="avatarFallback" class="avatar">V</span><span id="userName" class="user-name"></span><button id="logout" class="logout" type="button">Sign out</button></div></header>
       <section class="stats"><div class="stat"><div class="stat-label">All suggestions</div><div id="total" class="stat-value">—</div></div><div class="stat"><div class="stat-label">Under review</div><div id="open" class="stat-value stat-open">—</div></div><div class="stat"><div class="stat-label">Planned</div><div id="planned" class="stat-value stat-planned">—</div></div><div class="stat"><div class="stat-label">Accepted</div><div id="accepted" class="stat-value stat-accepted">—</div></div></section>
       <section class="toolbar"><input id="search" class="search" type="search" placeholder="Search suggestions…" aria-label="Search suggestions"><select id="filter" class="filter" aria-label="Filter by status"><option value="ALL">All statuses</option><option value="OPEN">Under review</option><option value="PLANNED">Planned</option><option value="ACCEPTED">Accepted</option><option value="DECLINED">Declined</option></select><span id="count" class="count"></span></section>
       <section id="list" class="list"><div class="loading">Loading suggestions…</div></section>
@@ -42,6 +42,6 @@
     (async()=>{try{const user=await request("/api/me");document.getElementById("app").classList.remove("hidden");document.getElementById("login").classList.add("hidden");document.getElementById("userName").textContent=user.username;const avatar=document.getElementById("avatar");if(user.avatar){avatar.src=`https://cdn.discordapp.com/avatars/${encodeURIComponent(user.id)}/${encodeURIComponent(user.avatar)}.png?size=64`;avatar.classList.remove("hidden");document.getElementById("avatarFallback").classList.add("hidden")}else document.getElementById("avatarFallback").textContent=user.username.slice(0,1).toUpperCase();await load()}catch{}})();
     document.getElementById("search").addEventListener("input",render);document.getElementById("filter").addEventListener("change",render);document.getElementById("logout").addEventListener("click",async()=>{await request("/auth/logout",{method:"POST"}).catch(()=>{});showLogin()});
   </script>
-<script type="module" src="/dashboard-app.js?v=greybox-logo-5"></script>
+<script type="module" src="/dashboard-app.js?v=greybox-glass-1"></script>
 </body>
 </html>

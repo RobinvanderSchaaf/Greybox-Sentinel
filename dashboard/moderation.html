@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0d1014">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090d17">
   <title>Greybox Nexus • Moderation</title>
   <style>
     :root{color-scheme:dark;--bg:#0d1014;--panel:#151a20;--line:#30303a;--text:#f3f0fa;--muted:#aaa5b7;--accent:#aeb6c1;--green:#4ade80;--red:#fb7185;--amber:#fbbf24}
@@ -15,13 +15,13 @@
     @media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{padding:13px 18px;border-right:0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{padding:0}.nav-label,.side-note{display:none}.sidebar nav{display:flex;gap:4px}.nav-link{padding:9px}.stats{grid-template-columns:repeat(2,1fr)}main{padding-top:24px}}
     @media(max-width:520px){.topbar{align-items:flex-start}.user-name{display:none}.form-grid{grid-template-columns:1fr}.form-grid .primary{width:100%}.record{display:block}.record-actions{margin-top:13px}.count{margin-left:0;width:100%}}
   </style>
-<link rel="stylesheet" href="/dashboard.css?v=greybox-logo-5"></head>
+<link rel="stylesheet" href="/dashboard.css?v=greybox-glass-1"></head>
 <body>
   <section id="login" class="login-wrap hidden"><div class="login-card"><div class="mark">◉</div><h1>Greybox Nexus</h1><p>Sign in with an authorized staff account to manage this server.</p><a class="login-btn" href="/auth/login">Continue with Discord</a></div></section>
   <div id="app" class="layout hidden">
     <aside id="dashboardSidebar" class="sidebar"></aside>
     <main>
-      <header class="topbar"><div><div class="eyebrow">Staff workspace</div><h1 class="title">Moderation</h1><p class="subtitle">Review current actions and moderate members from one page.</p></div><div class="user-area"><img id="avatar" class="avatar hidden" alt=""><span id="avatarFallback" class="avatar">V</span><span id="userName" class="user-name"></span><button id="logout" class="logout" type="button">Sign out</button></div></header>
+      <header class="topbar"><div><div class="eyebrow">Staff tools</div><h1 class="title">Moderation</h1><p class="subtitle">Review actions and manage member safety.</p></div><div class="user-area"><img id="avatar" class="avatar hidden" alt=""><span id="avatarFallback" class="avatar">V</span><span id="userName" class="user-name"></span><button id="logout" class="logout" type="button">Sign out</button></div></header>
       <section class="stats"><div class="stat"><div class="stat-label">Active bans</div><div id="banCount" class="stat-value ban-color">—</div></div><div class="stat"><div class="stat-label">Current timeouts</div><div id="timeoutCount" class="stat-value timeout-color">—</div></div><div class="stat"><div class="stat-label">Warnings on record</div><div id="warningCount" class="stat-value warn-color">—</div></div><div class="stat"><div class="stat-label">Recent kicks</div><div id="kickCount" class="stat-value">—</div></div></section>
       <section class="panel"><h2>Take moderation action</h2><p class="help">Actions are checked against your Discord permissions and role hierarchy. Ban and kick require confirmation.</p>
         <form id="actionForm" class="form-grid"><div class="field"><label for="action">Action</label><select id="action" required><option value="warn">Warn</option><option value="timeout">Timeout</option><option value="remove-timeout">Remove timeout</option><option value="kick">Kick</option><option value="ban">Ban</option><option value="unban">Unban</option><option value="clear-warnings">Clear warnings</option></select></div><div class="field"><label for="targetId">Member/user ID</label><input id="targetId" inputmode="numeric" autocomplete="off" placeholder="Discord user ID" required></div><div id="durationField" class="field hidden"><label for="minutes">Timeout length</label><select id="minutes"><option value="10">10 minutes</option><option value="60">1 hour</option><option value="1440">1 day</option><option value="10080">7 days</option><option value="40320">28 days</option></select></div><div class="field"><label for="reason">Reason</label><textarea id="reason" maxlength="500" placeholder="Reason for the action" required></textarea></div><button id="submitAction" class="primary" type="submit">Apply action</button></form><p id="formNote" class="form-note">Use a member's Discord ID. For warnings, the bot's configured warning escalation still applies.</p></section>
@@ -56,6 +56,6 @@
     document.getElementById("logout").addEventListener("click",async()=>{await request("/auth/logout",{method:"POST"}).catch(()=>{});showLogin()});
     (async()=>{try{const user=await request("/api/me");document.getElementById("app").classList.remove("hidden");document.getElementById("login").classList.add("hidden");document.getElementById("userName").textContent=user.username;if(user.avatar){const image=document.getElementById("avatar");image.src=`https://cdn.discordapp.com/avatars/${encodeURIComponent(user.id)}/${encodeURIComponent(user.avatar)}.png?size=64`;image.classList.remove("hidden");document.getElementById("avatarFallback").classList.add("hidden")}else document.getElementById("avatarFallback").textContent=user.username.slice(0,1).toUpperCase();await load()}catch{}})();
   </script>
-<script type="module" src="/dashboard-app.js?v=greybox-logo-5"></script>
+<script type="module" src="/dashboard-app.js?v=greybox-glass-1"></script>
 </body>
 </html>

@@ -101,7 +101,7 @@ function MusicDashboard() {
 
   return <main className="music-main">
     <header className="topbar music-topbar">
-      <div><div className="eyebrow">Workspace / Audio</div><h1 className="title">Music</h1><p className="subtitle">Manage the active listening session and its queue.</p></div>
+      <div><div className="eyebrow">Audio</div><h1 className="title">Music</h1><p className="subtitle">Playback and queue controls.</p></div>
       <div className="music-account">
         {user?.avatar ? <img className="music-avatar" src={`https://cdn.discordapp.com/avatars/${encodeURIComponent(user.id)}/${encodeURIComponent(user.avatar)}.png?size=64`} alt="" /> : null}
         <span className="music-user">{user?.username || ""}</span>

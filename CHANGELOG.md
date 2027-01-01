@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- Reworked the Nexus dashboard with a vibrant glass theme, shared navigation, and a professional sans-serif font.
+- Removed the overview tile grid and shortened page guidance for quicker scanning.
+
 ## 1.1.1
 
 - Wait for a published GitHub Release before announcing a version, so a tag cannot be marked as posted before its release notes are ready.
