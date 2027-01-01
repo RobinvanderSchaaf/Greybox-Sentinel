@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0
+
+- Rebuilt the Nexus dashboard shell and navigation around a simpler, consistent workspace.
+- Reorganized all settings into expandable groups while keeping every existing feature available.
+- Removed duplicate page styling and aligned the pages under one vibrant, minimal visual system.
+
 ## 1.2.1
 
 - Removed boxed card surfaces and tile styling across Nexus pages; content now uses open sections and rows.

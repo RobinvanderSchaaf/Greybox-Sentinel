@@ -3,9 +3,8 @@ import { createRoot } from "react-dom/client";
 import MusicDashboard from "./music-app.jsx";
 
 const navigation = [
-  { label: "Nexus", links: [["Overview", "/"]] },
-  { label: "Operations", links: [["Moderation", "/moderation"], ["Members", "/members"], ["Suggestions", "/suggestions"], ["Community", "/community"], ["Music", "/music"]] },
-  { label: "Control", links: [["Audit history", "/audit"], ["Settings", "/settings"]] },
+  { label: "Workspace", links: [["Overview", "/"], ["Moderation", "/moderation"], ["Members", "/members"], ["Suggestions", "/suggestions"], ["Community", "/community"], ["Music", "/music"]] },
+  { label: "System", links: [["Settings", "/settings"], ["Audit log", "/audit"]] },
 ];
 
 function DashboardNavigation() {
@@ -21,7 +20,7 @@ function DashboardNavigation() {
         </a>)}
       </section>)}
     </nav>
-    <div className="side-note">GREYBOX STUDIOS<br />Sentinel control plane</div>
+    <div className="side-note">GREYBOX STUDIOS · SENTINEL</div>
   </>;
 }
 
