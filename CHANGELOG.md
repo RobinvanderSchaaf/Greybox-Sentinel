@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+- Restored the Settings page loading status so its controls become visible after configuration loads.
+
 ## 1.3.0
 
 - Rebuilt the Nexus dashboard shell and navigation around a simpler, consistent workspace.
