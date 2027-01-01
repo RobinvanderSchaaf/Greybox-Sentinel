@@ -3,15 +3,14 @@ import { getOrCreateGuildConfig, updateGuildConfig } from "./guild-config.js";
 import { optionalEnv } from "./env.js";
 
 const REPO_PATTERN = /^[A-Za-z0-9_.-]{1,100}\/[A-Za-z0-9_.-]{1,100}$/;
-type Release = { tag_name: string; name?: string | null; html_url: string; body?: string | null; published_at?: string | null };
-type Tag = { name: string; commit: { sha: string } };
+type Release = { tag_name: string; name?: string | null; html_url: string; body?: string | null; published_at?: string | null; draft?: boolean; prerelease?: boolean };
 function versionParts(tag: string): number[] | null {
   const match = /^v?(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$/i.exec(tag.trim());
   return match ? match.slice(1, 4).map(Number) : null;
 }
-function compareTags(a: Tag, b: Tag): number {
-  const left = versionParts(a.name) ?? [0, 0, 0];
-  const right = versionParts(b.name) ?? [0, 0, 0];
+function compareVersions(a: string, b: string): number {
+  const left = versionParts(a) ?? [0, 0, 0];
+  const right = versionParts(b) ?? [0, 0, 0];
   return right[0] - left[0] || right[1] - left[1] || right[2] - left[2];
 }
 
@@ -63,20 +62,26 @@ async function checkRelease(client: Client, guildId: string, kind: "sentinel" | 
   let channelId = kind === "sentinel" ? config.sentinelUpdatesChannelId : config.studioUpdatesChannelId;
   const versionField = kind === "sentinel" ? "lastSentinelVersion" : "lastStudioVersion";
   if (!repository || !validRepository(repository)) return;
-  let release: Release | null = null;
-  let tag: Tag;
+  let releases: Release[];
   try {
-    const tags = await github<Tag[]>(`/repos/${repository}/tags?per_page=100`);
-  const versioned = tags.filter((entry) => versionParts(entry.name) !== null).sort(compareTags);
-    if (!versioned.length) return;
-    tag = versioned[0];
-    release = await github<Release>(`/repos/${repository}/releases/tags/${encodeURIComponent(tag.name)}`).catch(() => null);
+    releases = await github<Release[]>(`/repos/${repository}/releases?per_page=100`);
   }
   catch (error) { console.error(`[updates] ${kind} check failed for ${repository}:`, error); return; }
-  const version = tag.name.replace(/^v/i, "");
   const saved = config[versionField];
-  if (saved !== null && compareTags({ name: version, commit: { sha: "" } }, { name: saved, commit: { sha: "" } }) <= 0) {
-    console.info(`[updates] ${kind}: ${repository} is current at ${version}.`);
+  const published = releases
+    .filter((release) => !release.draft && !release.prerelease && Boolean(release.published_at) && versionParts(release.tag_name) !== null)
+    .sort((a, b) => compareVersions(b.tag_name, a.tag_name));
+  if (!published.length) {
+    console.info(`[updates] ${kind}: ${repository} has no published stable version releases yet.`);
+    return;
+  }
+  // On first setup, announce only the latest release. After that, catch up each
+  // stable release in order so downtime cannot silently skip intermediate versions.
+  const pending = saved === null
+    ? [published[0]]
+    : published.filter((release) => compareVersions(release.tag_name, saved) < 0).reverse();
+  if (!pending.length) {
+    console.info(`[updates] ${kind}: ${repository} is current at ${published[0].tag_name.replace(/^v/i, "")}.`);
     return;
   }
   const guild = client.guilds.cache.get(guildId);
@@ -95,20 +100,23 @@ async function checkRelease(client: Client, guildId: string, kind: "sentinel" | 
     console.error(`[updates] ${kind}: no usable update channel is configured or found by its expected name.`);
     return;
   }
-  const tagUrl = `https://github.com/${repository}/tree/${encodeURIComponent(tag.name)}`;
-  const description = (release?.body || `A new version tag, ${tag.name}, is available.`).slice(0, 3800);
-  const embed = new EmbedBuilder()
-    .setColor(0x929aa4)
-    .setTitle(`${kind === "sentinel" ? "Greybox Sentinel" : "Greybox Studios"} · Update ${tag.name}`)
-    .setURL(release?.html_url ?? tagUrl)
-    .setDescription(description)
-    .setFooter({ text: saved ? `${repository} · ${saved} → ${version}` : `${repository} · Initial release ${version}` });
-  try {
-    await (channel as TextChannel).send({ embeds: [embed], allowedMentions: { parse: [] } });
-    await updateGuildConfig(guildId, { [versionField]: version } as never);
-    console.info(`[updates] Posted ${repository} ${tag.name} to #${channel.name}.`);
-  } catch (error) {
-    console.error(`[updates] Could not announce ${repository}:`, error);
+  for (const release of pending) {
+    const version = release.tag_name.replace(/^v/i, "");
+    const description = (release.body?.trim() || `Version ${release.tag_name} has been released.`).slice(0, 3800);
+    const embed = new EmbedBuilder()
+      .setColor(0x929aa4)
+      .setTitle(`${kind === "sentinel" ? "Greybox Sentinel" : "Greybox Studios"} · Update ${release.tag_name}`)
+      .setURL(release.html_url)
+      .setDescription(description)
+      .setFooter({ text: saved ? `${repository} · ${saved} → ${version}` : `${repository} · Initial release ${version}` });
+    try {
+      await (channel as TextChannel).send({ embeds: [embed], allowedMentions: { parse: [] } });
+      await updateGuildConfig(guildId, { [versionField]: version } as never);
+      console.info(`[updates] Posted ${repository} ${release.tag_name} to #${channel.name}.`);
+    } catch (error) {
+      console.error(`[updates] Could not announce ${repository} ${release.tag_name}:`, error);
+      return;
+    }
   }
 }
 
