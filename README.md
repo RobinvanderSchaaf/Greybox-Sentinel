@@ -92,6 +92,20 @@ Sign-in uses Discord OAuth. The server owner and members with Manage Server can 
 
 Use the dashboard Settings page to select channel and role IDs after first launch. Optional channel and role variables in `.env.example` seed initial settings; configured IDs continue to work after a Discord role is renamed. Nexus is designed to stay private to the Greybox host. For a Raspberry Pi deployment, keep it bound to `127.0.0.1` behind a private HTTPS reverse proxy, set `DASHBOARD_BASE_URL` to that HTTPS address, and add its `/auth/callback` URL to the Discord application.
 
+### Pi controls in Nexus
+
+The Settings page includes a controlled Pi command panel for `update`, `restart`, `status`, `logs`, and `temperature`. It accepts only those fixed actions; it does not run arbitrary shell input. Dashboard API requests still require an authorized Discord account and same-origin request checks. Update and restart actions are written to the dashboard audit log.
+
+On the Pi, install the narrow sudo rule once after pulling the project:
+
+```bash
+sudo visudo -cf /opt/greybox-sentinel/deploy/greybox-sentinel-dashboard.sudoers
+sudo install -o root -g root -m 0440 /opt/greybox-sentinel/deploy/greybox-sentinel-dashboard.sudoers /etc/sudoers.d/greybox-sentinel-dashboard
+sudo visudo -cf /etc/sudoers.d/greybox-sentinel-dashboard
+```
+
+This grants the `greybox-sentinel` service account permission only to start the existing update unit and restart the bot unit. It does not grant general root shell access. The status, log, and temperature actions run without elevated privileges; the service account must already be able to read the system journal for log output.
+
 ## Slash command reference
 
 | Area | Commands |

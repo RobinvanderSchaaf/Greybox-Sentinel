@@ -15,6 +15,52 @@
   const loadLogs = () => get("/api/service-logs").then((data) => { logs.textContent = data.lines || "No recent log entries."; }).catch((error) => { logs.textContent = error.message; });
   document.getElementById("refreshPiLogs").addEventListener("click", loadLogs);
   void loadLogs();
+  const commandInput = document.getElementById("piCommand");
+  const commandOutput = document.getElementById("piCommandOutput");
+  const commandStatus = document.getElementById("piCommandStatus");
+  const runButton = document.getElementById("runPiCommand");
+  const allowedCommands = new Set(["update", "restart", "status", "logs", "temperature"]);
+  async function runPiCommand() {
+    const command = commandInput.value.trim().toLowerCase();
+    if (!allowedCommands.has(command)) {
+      commandStatus.style.color = "var(--red)";
+      commandStatus.textContent = "Choose update, restart, status, logs, or temperature.";
+      commandInput.focus();
+      return;
+    }
+    runButton.disabled = true;
+    commandStatus.style.color = "var(--muted)";
+    commandStatus.textContent = "Running…";
+    commandOutput.textContent = "Waiting for the Pi…";
+    try {
+      const response = await fetch("/api/pi-command", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ command }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Pi command failed.");
+      commandStatus.style.color = "var(--green)";
+      commandStatus.textContent = result.message || "Command completed.";
+      commandOutput.textContent = result.output || "Command completed.";
+      if (command === "logs") logs.textContent = result.output || "No recent log entries.";
+      if (command === "update") window.setTimeout(loadLogs, 4000);
+    } catch (error) {
+      commandStatus.style.color = "var(--red)";
+      commandStatus.textContent = error.message || "Pi command failed.";
+      commandOutput.textContent = "Check the Pi service log for details.";
+    } finally {
+      runButton.disabled = false;
+    }
+  }
+  runButton.addEventListener("click", runPiCommand);
+  commandInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      runPiCommand();
+    }
+  });
   get("/api/settings").then((settings) => {
     const updates = settings.updates;
     for (const [id, key, placeholder] of [["sentinelUpdatesChannel", "sentinelUpdatesChannelId", "Select a channel"], ["studioUpdatesChannel", "studioUpdatesChannelId", "Select a channel"]]) {

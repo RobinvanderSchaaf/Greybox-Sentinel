@@ -14,6 +14,7 @@ import { handleCommunityApi } from "./dashboard-community.js";
 import { handleAuditApi, writeDashboardAudit } from "./dashboard-audit.js";
 import { controlMusicSession, getMusicSessionSnapshot } from "./music.js";
 import { getRepoStatus } from "./repo-updates.js";
+import { handlePiCommand } from "./dashboard-pi.js";
 
 type DashboardUser = { id: string; username: string; avatar: string | null; expires: number };
 const SESSION_COOKIE = "voidbot_dashboard";
@@ -227,6 +228,7 @@ export function startDashboard(client: Client): void {
       if (url.pathname.startsWith("/api/")) {
         const user = await requireUser(request, response, client, guildId, secret, secure);
         if (!user) return;
+        if (await handlePiCommand(request, response, guildId, user, url.pathname, baseUrl)) return;
         if (method === "GET" && url.pathname === "/api/me") {
           sendJson(response, 200, { id: user.id, username: user.username, avatar: user.avatar });
           return;
@@ -237,7 +239,7 @@ export function startDashboard(client: Client): void {
         }
         if (method === "GET" && url.pathname === "/api/service-logs") {
           const { execFile } = await import("node:child_process");
-          execFile("journalctl", ["-u", "greybox-sentinel.service", "-n", "100", "--no-pager", "-o", "short-iso"], { timeout: 8000, maxBuffer: 256 * 1024 }, (error, stdout) => {
+          execFile("journalctl", ["-u", "greybox-sentinel.service", "-u", "greybox-sentinel-update.service", "-n", "100", "--no-pager", "-o", "short-iso"], { timeout: 8000, maxBuffer: 256 * 1024 }, (error, stdout) => {
             if (error) sendJson(response, 503, { error: "Pi service logs are unavailable. Check that the dashboard user can read the system journal." });
             else sendJson(response, 200, { lines: stdout });
           });

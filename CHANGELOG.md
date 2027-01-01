@@ -4,3 +4,10 @@
 
 - Wait for a published GitHub Release before announcing a version, so a tag cannot be marked as posted before its release notes are ready.
 - Catch up published stable releases in version order after downtime, so intermediate updates are not skipped.
+
+## 1.1.2
+
+- Added a controlled Pi command panel in Nexus for updates, bot restart, service status, recent logs, and CPU temperature.
+- Restricted elevated actions to the existing update and bot systemd units; the dashboard does not execute arbitrary shell commands.
+- Added audit entries for update and restart actions and included update service output in the Pi log view.
+- Documented the one-time Pi sudoers rule required for update and restart controls.

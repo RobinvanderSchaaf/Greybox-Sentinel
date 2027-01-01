@@ -1,0 +1,1 @@
+greybox-sentinel ALL=(root) NOPASSWD: /usr/bin/systemctl start --no-block greybox-sentinel-update.service, /usr/bin/systemctl restart greybox-sentinel.service
