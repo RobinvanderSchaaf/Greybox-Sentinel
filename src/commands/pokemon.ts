@@ -22,6 +22,7 @@ type PokemonResponse = {
   name?: string;
   sprites?: { other?: { "official-artwork"?: { front_default?: string | null } } };
 };
+type PokemonSpeciesResponse = { varieties?: Array<{ is_default: boolean; pokemon: { url: string } }> };
 type PokemonGame = {
   id: string;
   channelId: string;
@@ -71,10 +72,14 @@ function prettyName(name: string): string {
 async function getCatalog(): Promise<PokemonEntry[]> {
   if (!catalogPromise) {
     catalogPromise = (async () => {
-      const response = await fetch("https://pokeapi.co/api/v2/pokemon?limit=151&offset=0", { signal: AbortSignal.timeout(8000) });
+      const countResponse = await fetch("https://pokeapi.co/api/v2/pokemon-species?limit=1", { signal: AbortSignal.timeout(8000) });
+      if (!countResponse.ok) throw new Error(`PokéAPI responded with ${countResponse.status}.`);
+      const countPayload = await countResponse.json() as { count?: number };
+      if (!Number.isInteger(countPayload.count) || (countPayload.count ?? 0) < 151) throw new Error("PokéAPI returned an invalid Pokémon species count.");
+      const response = await fetch(`https://pokeapi.co/api/v2/pokemon-species?limit=${countPayload.count}&offset=0`, { signal: AbortSignal.timeout(12000) });
       if (!response.ok) throw new Error(`PokéAPI responded with ${response.status}.`);
       const payload = await response.json() as { results?: PokemonEntry[] };
-      if (!Array.isArray(payload.results) || payload.results.length !== 151) throw new Error("PokéAPI returned an incomplete Pokémon list.");
+      if (!Array.isArray(payload.results) || payload.results.length !== countPayload.count) throw new Error("PokéAPI returned an incomplete Pokémon list.");
       return payload.results;
     })().catch((error) => {
       catalogPromise = null;
@@ -85,7 +90,14 @@ async function getCatalog(): Promise<PokemonEntry[]> {
 }
 
 async function getPokemonArtwork(entry: PokemonEntry): Promise<{ name: string; artwork: Buffer; silhouette: Buffer }> {
-  const pokemonUrl = new URL(entry.url);
+  const speciesUrl = new URL(entry.url);
+  if (speciesUrl.protocol !== "https:" || speciesUrl.hostname !== "pokeapi.co") throw new Error("PokéAPI returned an unexpected Pokémon link.");
+  const speciesResponse = await fetch(speciesUrl, { redirect: "error", signal: AbortSignal.timeout(8000) });
+  if (!speciesResponse.ok) throw new Error(`PokéAPI could not load ${entry.name}.`);
+  const species = await speciesResponse.json() as PokemonSpeciesResponse;
+  const defaultPokemonUrl = species.varieties?.find((variety) => variety.is_default)?.pokemon.url;
+  if (!defaultPokemonUrl) throw new Error(`PokéAPI did not provide the default form for ${entry.name}.`);
+  const pokemonUrl = new URL(defaultPokemonUrl);
   if (pokemonUrl.protocol !== "https:" || pokemonUrl.hostname !== "pokeapi.co") throw new Error("PokéAPI returned an unexpected Pokémon link.");
   const response = await fetch(pokemonUrl, { redirect: "error", signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error(`PokéAPI could not load ${entry.name}.`);
@@ -135,7 +147,7 @@ function roundEmbed(seconds = 45): EmbedBuilder {
     .setTitle("Who's That Pokémon?")
     .setDescription(`Pick the Pokémon shown in silhouette. Everyone gets one guess.\n\n⏱️ The round ends in **${seconds} seconds**.`)
     .setImage("attachment://pokemon-silhouette.png")
-    .setFooter({ text: "Pokémon data from PokéAPI · Gen I" });
+    .setFooter({ text: "Pokémon data from PokéAPI · All generations" });
 }
 
 function makeButtons(gameId: string, options: PokemonEntry[]) {
@@ -153,7 +165,7 @@ async function revealGame(game: PokemonGame): Promise<void> {
     .setTitle("Time's up!")
     .setDescription(`The Pokémon was **${prettyName(game.answer.name)}**.`)
     .setImage("attachment://pokemon-reveal.png")
-    .setFooter({ text: "Pokémon data from PokéAPI · Gen I" });
+    .setFooter({ text: "Pokémon data from PokéAPI · All generations" });
   try {
     await game.message.edit({
       content: "The round has ended.",
